@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Module index for the Plantation Business Management specialization in the BSc Honours in Plantation Management and Technology.">
+  <title>Plantation Business Management | Module Index</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #faf6ef;
+      --surface: #f0eae0;
+      --surface-high: #e8e0d2;
+      --ink: #2a302b;
+      --muted: #59615a;
+      --green: #366948;
+      --green-dark: #1f4d30;
+      --green-pale: #d8efe0;
+      --ochre: #8f5822;
+      --ochre-pale: #f2d4a7;
+      --line: #cbc5b8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Nunito Sans", "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 17px/1.6 var(--sans);
+    }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+    .page {
+      width: min(1080px, 100% - 40px);
+      margin: 0 auto;
+      padding: 64px 0;
+    }
+    .eyebrow, .course-code, .section-label {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: var(--ochre); }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); line-height: 1.2; }
+    h1 {
+      max-width: 800px;
+      margin-top: 12px;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+    .intro {
+      max-width: 680px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+    .degree {
+      display: inline-flex;
+      margin-top: 24px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 34px 0 54px;
+    }
+    .summary span {
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .summary strong { color: var(--ink); }
+    section { margin-top: 48px; }
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-label { color: var(--ochre); }
+    h2 { margin-top: 5px; font-size: clamp(1.65rem, 4vw, 2.2rem); }
+    .section-note { color: var(--muted); font-size: .92rem; }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .course {
+      display: flex;
+      min-height: 150px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--surface);
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+    .course:hover {
+      transform: translateY(-3px);
+      background: var(--surface-high);
+      box-shadow: 0 8px 24px rgb(42 48 43 / 9%);
+    }
+    .course.unavailable { cursor: default; }
+    .course.unavailable:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .course-code { color: var(--green); }
+    .course h3 { margin-top: 12px; font-size: 1.3rem; }
+    .course-meta {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+    .open-label { color: var(--green-dark); font-weight: 700; }
+    .elective .course { background: var(--ochre-pale); }
+    .elective .course:hover { background: #ecd09e; }
+    footer {
+      margin-top: 60px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    @media (max-width: 600px) {
+      .page { width: min(100% - 28px, 1080px); padding: 38px 0; }
+      .summary { margin-bottom: 40px; }
+      .course { min-height: 132px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <span class="eyebrow">BSc Honours · Plantation Management &amp; Technology</span>
+      <h1>Plantation Business Management</h1>
+      <p class="intro">Choose an available module to open its learning notes. More modules will become available as their notes are added.</p>
+      <span class="degree">Specialization in Plantation Business Management (PBM)</span>
+      <div class="summary" aria-label="Specialization summary">
+        <span><strong>3-I Semester</strong></span>
+        <span><strong>19 credits</strong> · 11 listed courses</span>
+        <span><strong>1 elective</strong> listed separately</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="semester-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">Specialization modules</span>
+          <h2 id="semester-title">3-I Semester</h2>
+        </div>
+        <span class="section-note">Select a course to visit its module website</span>
+      </div>
+      <div class="course-grid">
+        <div class="course unavailable">
+          <span class="course-code">PMT 321-2</span>
+          <h3>International Economics</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+        <a class="course" href="Managerial%20Economics/pmt-322-2-managerial-economics_Forecasting_Agri_Website_v4.html">
+          <span class="course-code">PMT 322-2</span>
+          <h3>Managerial Economics</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Open module →</span></span>
+        </a>
+        <div class="course unavailable">
+          <span class="course-code">PMT 361-2</span>
+          <h3>Agricultural Tourism</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+        <div class="course unavailable">
+          <span class="course-code">PMT 362-2</span>
+          <h3>Marketing Management</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+        <div class="course unavailable">
+          <span class="course-code">PMT 381-1</span>
+          <h3>Environmental Management</h3>
+          <span class="course-meta"><span>1 credit</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+        <div class="course unavailable">
+          <span class="course-code">PMT 382-2</span>
+          <h3>Financial Management</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+        <a class="course" href="Plantation%20Enterprice%20Mnagement/pmt-383-2-plantation-enterprise-management.html">
+          <span class="course-code">PMT 383-2</span>
+          <h3>Plantation Enterprise Management</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Open module →</span></span>
+        </a>
+        <a class="course" href="Supply%20Chain%20Management/Supply_Chain_Development_Process_%E2%80%94_Export_Agriculture_Fiel.html">
+          <span class="course-code">PMT 384-2</span>
+          <h3>Supply Chain Management</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Open module →</span></span>
+        </a>
+        <div class="course unavailable">
+          <span class="course-code">PMT 385-2</span>
+          <h3>Sustainable Development</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+        <div class="course unavailable">
+          <span class="course-code">PMT 391-1</span>
+          <h3>Experimental Designs</h3>
+          <span class="course-meta"><span>1 credit</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+        <div class="course unavailable">
+          <span class="course-code">ESD 311-1</span>
+          <h3>Communication Skills II</h3>
+          <span class="course-meta"><span>1 credit</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="elective" aria-labelledby="elective-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">Elective course</span>
+          <h2 id="elective-title">Choose your elective</h2>
+        </div>
+      </div>
+      <div class="course-grid">
+        <div class="course unavailable">
+          <span class="course-code">PMT 332-2</span>
+          <h3>Geographic Information Systems and Remote Sensing</h3>
+          <span class="course-meta"><span>2 credits</span><span class="open-label">Notes not added yet</span></span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Only modules with notes available are clickable. Other module notes have not been added yet.
+    </footer>
+  </main>
+</body>
+</html>

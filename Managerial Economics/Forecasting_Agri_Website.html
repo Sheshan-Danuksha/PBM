@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Appendix B: Business and Economic Forecasting — Managerial Economics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --positive: #2b6e52;
+      --warning: #b84a39;
+      --focus: #1f4e5f;
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --display-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-short: 220ms;
+      --dock-shadow: 0 6px 20px rgba(23, 24, 26, 0.18);
+      --dock-border: rgba(250, 249, 245, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .deck-header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.5rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container); border-color: var(--outline); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .deck-stream {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .slide {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      scroll-margin-top: var(--space-md);
+      position: relative;
+    }
+    .slide-title-cover {
+      background: var(--surface-container);
+      border-top: 4px solid var(--outline);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slide-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    h1.cover-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm);
+    }
+    h2.slide-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      line-height: 1.35;
+    }
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: var(--space-md) 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    p { margin: 0 0 var(--space-md); max-width: 72ch; }
+    ul, ol { margin: 0 0 var(--space-md); padding-left: 1.35rem; max-width: 72ch; }
+    li { margin-bottom: var(--space-xs); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .eq-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .eq-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .kpi-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .table-wrap { overflow-x: auto; margin: var(--space-sm) 0 var(--space-md); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--surface-container-low);
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+    }
+    td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 0.45rem 0.65rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th.num, td.num { text-align: right; font-family: var(--font-label); }
+    tr:hover td { background: var(--background); }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 310px;
+    }
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+    .field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .field input:focus { border-color: var(--secondary); }
+
+    .solution-panel {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--positive);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+    .solution-panel.hidden-ans { display: none; }
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .slide-dock {
+      position: fixed;
+      bottom: var(--space-md);
+      right: var(--space-md);
+      z-index: 40;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.35rem 0.55rem;
+      border-radius: var(--rounded-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--dock-shadow);
+    }
+    .dock-btn {
+      background: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--dock-border);
+      border-radius: var(--rounded);
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0.25rem 0.6rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .dock-btn:hover { background: var(--secondary); }
+    .dock-select {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--dock-border);
+      border-radius: var(--rounded);
+      min-height: 36px;
+      padding: 0.25rem 0.45rem;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      max-width: 190px;
+    }
+
+    @media (max-width: 820px) {
+      .two-col, .asymmetric-col, .three-col { grid-template-columns: 1fr; }
+      .slide { padding: var(--space-lg); }
+    }
+    @media (max-width: 640px) {
+      .deck-stream { padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+      .slide { padding: var(--space-md); }
+      .slide-dock { left: var(--space-sm); right: var(--space-sm); justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="deck-header">
+  <div class="deck-brand">
+    <span class="dossier-pill">Managerial Economics</span>
+    <span class="dossier-meta">Allen, Doherty &amp; Weigelt (2012) · Appendix B · 48 Slides</span>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn" id="toggle-all-answers" onclick="toggleAllAnswers()">Hide Worked Answers (Self-Test)</button>
+    <button type="button" class="btn btn-primary" onclick="jumpToSlide(0)">Start Deck</button>
+  </div>
+</header>
+
+<main class="deck-stream" id="deck-stream">
+
+  <!-- SLIDE 1 -->
+  <section class="slide slide-title-cover" id="slide-01" data-title="01. Title &amp; Learning Objectives">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">Slide 01 / 48</span>
+        <span class="dossier-meta">Appendix B · Chapter Overview</span>
+      </div>
+      <span class="slide-num">SECTION 01</span>
+    </div>
+    <h1 class="cover-title">Business and Economic Forecasting</h1>
+    <p class="standfirst">Complete Lecture Deck — Quantitative Time-Series Decomposition, Trend &amp; Seasonal Regression, Indicators, Econometric Models, Exponential Smoothing, Problems &amp; Case Study</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Learning Objectives (PDF Roadmap)</h3>
+        <ul>
+          <li><strong>Survey Techniques</strong> &amp; Root-Mean-Squared Forecast Error (RMSE)</li>
+          <li><strong>Taking Apart a Time Series</strong>: Trend, Seasonal, Cyclical, Irregular</li>
+          <li><strong>Linear &amp; Nonlinear Trends</strong>: Least Squares, Quadratic &amp; Exponential</li>
+          <li><strong>Seasonal Variation</strong>: Seasonal Indexes &amp; Dummy-Variable Regression</li>
+          <li><strong>Cyclical Variation</strong> &amp; Four Phases of the Business Cycle</li>
+          <li><strong>Elementary Forecasting</strong>: Extrapolation &amp; Seasonal Adjustment</li>
+        </ul>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Advanced Topics &amp; Practice</h3>
+        <ul>
+          <li><strong>Leading, Coincident &amp; Lagging Indicators</strong></li>
+          <li><strong>Econometric Models</strong> (Single &amp; Multiequation, Purvere Corp.)</li>
+          <li><strong>Diagnostic Discipline</strong>: &ldquo;Study Your Residuals&rdquo;</li>
+          <li><strong>Appendix</strong>: Exponential Smoothing &amp; Forecasting</li>
+          <li><strong>Worked Textbook Problems (1–9)</strong> &amp; <strong>Capstone Case Study</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" id="slide-02" data-title="02. Why Firms &amp; Governments Forecast">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 02 / 48</span><span class="dossier-meta">Introduction · Role of Forecasting</span></div>
+      <span class="slide-num">SECTION 01</span>
+    </div>
+    <h2 class="slide-title">Why Managerial Decisions Depend on Formal Forecasts</h2>
+    <p class="standfirst">Corporations prefer rigorous data over intuition or hunch as a matter of fiduciary due diligence.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Who Forecasts &amp; Over What Horizons?</h3>
+        <ul>
+          <li><strong>Horizons</strong>: Short-term (next quarter) vs. long-term (1, 5, or 10 years).</li>
+          <li><strong>Corporate &amp; Consulting</strong>: In-house corporate economists and external consulting firms forecast sales and profits.</li>
+          <li><strong>Financial Markets &amp; Press</strong>: Security analysts issue quarterly/annual earnings forecasts (consensus via <em>First Call</em>); <em>Bloomberg BusinessWeek</em> and the <em>Wall Street Journal</em> publish forecasts.</li>
+          <li><strong>Public &amp; Industry Bodies</strong>: The Federal Reserve, U.S. Department of Commerce, and industry trade associations conduct business forecasts.</li>
+        </ul>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Decision Levels &amp; Managerial Reality</h3>
+        <ul>
+          <li><strong>Mid-Level Managers</strong>: Use short-term sales forecasts to set raw material orders, production run schedules, and hiring decisions.</li>
+          <li><strong>Senior Managers &amp; Board of Directors</strong>: Use long-term industry growth forecasts to approve capital expansion or asset disinvestment.</li>
+          <li><strong>Inherent Uncertainty</strong>: Economic forecasting is not an exact science—too many variables exist to model the economy precisely.</li>
+          <li><strong>Role of Regression</strong>: Regression analysis underpins trend fitting, seasonal estimation, and multiequation econometric models.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" id="slide-03" data-title="03. Survey Techniques">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 03 / 48</span><span class="dossier-meta">Survey Techniques</span></div>
+      <span class="slide-num">SECTION 02</span>
+    </div>
+    <h2 class="slide-title">Survey Techniques: Capturing Intentions &amp; Expectations</h2>
+    <p class="standfirst">One of the simplest forecasting devices is surveying firms or consumers about what they expect to happen or plan to do.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Major Business &amp; Consumer Surveys</h3>
+        <ul>
+          <li><strong>Capital Spending Surveys</strong>: The U.S. Department of Commerce and the Securities and Exchange Commission (SEC) survey firms&rsquo; intentions to buy plant and equipment.</li>
+          <li><strong>Consumer Intentions &amp; Confidence</strong>: The Survey Research Center at the University of Michigan tracks planned purchases of automobiles, appliances, and housing, plus consumer confidence in the economy.</li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Two Types of Survey Information</h3>
+        <ol>
+          <li><strong>Expectations of Uncontrollable Variables</strong>: Respondents&rsquo; forecasts of variables they cannot control (e.g., University of Michigan surveys of consumers&rsquo; inflation forecasts).</li>
+          <li><strong>Planned Actions</strong>: What individuals or firms believe they themselves will do (e.g., National Federation of Independent Business [NFIB] surveys on whether and how much firms plan to raise prices).</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" id="slide-04" data-title="04. Root-Mean-Squared Forecast Error">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 04 / 48</span><span class="dossier-meta">Evaluating Accuracy · RMSE</span></div>
+      <span class="slide-num">SECTION 02</span>
+    </div>
+    <h2 class="slide-title">Measuring Reliability: Root-Mean-Squared Forecast Error</h2>
+    <p class="standfirst">Used to evaluate surveys and all quantitative forecasting techniques—lower error means a better model.</p>
+    <div class="eq-box">
+      <span class="eq-label">Unnumbered Equation · Root-Mean-Squared Forecast Error</span>
+      \[ E = \left[ \frac{\sum_{i=1}^{n} (Y_i - F_i)^2}{n} \right]^{0.5} \]
+      <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">where \(F_i\) is the \(i\)-th forecast, \(Y_i\) is the corresponding actual value, and \(n\) is the number of forecasts evaluated.</p>
+    </div>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <h3 class="subhead">Worked Textbook Example (2011–2013 Sales)</h3>
+        <ul>
+          <li><strong>Forecasts (\(F_i\))</strong>: 2011 = $110M, 2012 = $120M, 2013 = $130M</li>
+          <li><strong>Actuals (\(Y_i\))</strong>: 2011 = $105M, 2012 = $122M, 2013 = $127M</li>
+          <li><strong>Squared Errors</strong>: \((105-110)^2 = 25\), \((122-120)^2 = 4\), \((127-130)^2 = 9\)</li>
+        </ul>
+        <div class="eq-box">
+          \[ E = \sqrt{\frac{(105 - 110)^2 + (122 - 120)^2 + (127 - 130)^2}{3}} = \sqrt{\frac{25 + 4 + 9}{3}} = 3.56 \]
+        </div>
+        <p style="margin:0;"><strong>Result:</strong> RMSE = <strong>$3.56 million</strong>.</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Interactive RMSE Explorer</h3>
+        <div class="controls-grid">
+          <div class="field"><label for="rmse-y1">Actual 2011 ($M)</label><input id="rmse-y1" type="number" value="105" oninput="calcRMSE()"></div>
+          <div class="field"><label for="rmse-f1">Forecast 2011 ($M)</label><input id="rmse-f1" type="number" value="110" oninput="calcRMSE()"></div>
+          <div class="field"><label for="rmse-y2">Actual 2012 ($M)</label><input id="rmse-y2" type="number" value="122" oninput="calcRMSE()"></div>
+          <div class="field"><label for="rmse-f2">Forecast 2012 ($M)</label><input id="rmse-f2" type="number" value="120" oninput="calcRMSE()"></div>
+          <div class="field"><label for="rmse-y3">Actual 2013 ($M)</label><input id="rmse-y3" type="number" value="127" oninput="calcRMSE()"></div>
+          <div class="field"><label for="rmse-f3">Forecast 2013 ($M)</label><input id="rmse-f3" type="number" value="130" oninput="calcRMSE()"></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Computed RMSE</span>
+          <span class="kpi-value" id="rmse-out">$3.56M</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" id="slide-05" data-title="05. Taking Apart a Time Series">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 05 / 48</span><span class="dossier-meta">Time-Series Decomposition</span></div>
+      <span class="slide-num">SECTION 03</span>
+    </div>
+    <h2 class="slide-title">Taking Apart a Time Series: Classic Four-Component Model</h2>
+    <p class="standfirst">Most major firms base forecasts on quantitative time-series analysis, separating observations into four distinct forces.</p>
+    <div class="eq-box">
+      <span class="eq-label">Equation (B.1) · Multiplicative Decomposition Model</span>
+      \[ Y = T \cdot S \cdot C \cdot I \qquad \text{(B.1)} \]
+      <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">Footnote 1 (Additive alternative): \(Y = T + S + C + I\), where \(Y\) is the value of the time series.</p>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <span class="kpi-label">T · Trend</span>
+        <span class="kpi-value">Long-Term</span>
+        <p style="margin:0.4rem 0 0;font-size:0.9rem;">Relatively smooth long-term upward, downward, or horizontal movement.</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">S · Seasonal</span>
+        <span class="kpi-value">Calendar</span>
+        <p style="margin:0.4rem 0 0;font-size:0.9rem;">Predictable within-year departures driven by weather, holidays, or schedules.</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">C · Cyclical</span>
+        <span class="kpi-value">Business Cycle</span>
+        <p style="margin:0.4rem 0 0;font-size:0.9rem;">Multi-year expansions and recessions around the long-term path.</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">I · Irregular</span>
+        <span class="kpi-value">Erratic</span>
+        <p style="margin:0.4rem 0 0;font-size:0.9rem;">Short-term erratic forces; too unpredictable for forecasting purposes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" id="slide-06" data-title="06. Trend Component &amp; Figure B.1">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 06 / 48</span><span class="dossier-meta">Component 1 · Figure B.1</span></div>
+      <span class="slide-num">SECTION 03</span>
+    </div>
+    <h2 class="slide-title">Trend (\(T\)) &amp; Figure B.1: U.S. Civilian Labor Force (1948–2011)</h2>
+    <p class="standfirst">A trend is a relatively smooth long-term movement of a time series—here showing a strong upward trajectory.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b1"></canvas></div>
+        <p class="chart-caption">Figure B.1 (Redrawn schematically from PDF; source: Bureau of Labor Statistics). Axis range matches PDF: 60M–160M, 1948–2011.</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Key Concepts on Trend</h3>
+        <ul>
+          <li><strong>Upward Trend</strong>: The U.S. civilian labor force expanded steadily from roughly 60 million in 1948 to over 150 million by 2011.</li>
+          <li><strong>Smooth Curve Representation</strong>: In Equation (B.1), \(T\) denotes the sales (or variable) value predicted for a given period (e.g., January 2011) solely from this smooth long-term curve.</li>
+          <li><strong>Horizontal / No Trend (Footnote 2)</strong>: When a time series shows neither an upward nor a downward long-term tendency, analysts say it has a horizontal trend or <em>no trend</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide" id="slide-07" data-title="07. Downward Trend &amp; Figure B.2">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 07 / 48</span><span class="dossier-meta">Component 1 · Figure B.2</span></div>
+      <span class="slide-num">SECTION 03</span>
+    </div>
+    <h2 class="slide-title">Downward Trend &amp; Figure B.2: U.S. Farm Employment (1947–2011)</h2>
+    <p class="standfirst">Not all trends rise; structural transformation in agriculture produced a steep, sustained decline.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b2"></canvas></div>
+        <p class="chart-caption">Figure B.2 (Redrawn schematically from PDF). Axis range matches PDF: 0–25 million farm workers, 1947–2011.</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Interpreting Figure B.2</h3>
+        <ul>
+          <li><strong>Strong Downward Trend</strong>: U.S. farm workers fell from roughly 20+ million in the late 1940s to roughly 2–3 million by 2011.</li>
+          <li><strong>Decelerating Decline</strong>: Notice that the slope is steepest in the 1950s–1960s and flattens out near a lower plateau from 1990 onward.</li>
+          <li><strong>Modeling Implication</strong>: Whether upward or downward, a trend captures persistent secular forces (demographics, mechanization, productivity) rather than short-run noise.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide" id="slide-08" data-title="08. Seasonal, Cyclical &amp; Irregular Components">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 08 / 48</span><span class="dossier-meta">Components 2, 3 &amp; 4</span></div>
+      <span class="slide-num">SECTION 03</span>
+    </div>
+    <h2 class="slide-title">Seasonal (\(S\)), Cyclical (\(C\)), and Irregular (\(I\)) Variations</h2>
+    <p class="standfirst">Once trend \(T\) is established, three additional layers explain why actual monthly observations diverge from the trend.</p>
+    <div class="three-col">
+      <div class="figure-card">
+        <span class="tag-chip">Component 2 · S</span>
+        <h3 class="subhead">Seasonal Variation</h3>
+        <p>Value in a given month differs from trend due to predictable calendar or weather factors—for example, Christmas tree demand surges every December and drops in summer.</p>
+        <p style="margin:0;">We measure this using <strong>seasonal indexes</strong> (\(S\)) multiplying \(T\) in Equation (B.1).</p>
+      </div>
+      <div class="figure-card">
+        <span class="tag-chip">Component 3 · C</span>
+        <h3 class="subhead">Cyclical Variation</h3>
+        <p>Economic activity ebbs and flows—booms followed by recessions, recessions followed by expansions. Because cycles are neither regular nor consistent, economists often call them <em>business fluctuations</em>.</p>
+        <p style="margin:0;">\(T \cdot S\) is multiplied by \(C\) to capture business-cycle impact.</p>
+      </div>
+      <div class="figure-card">
+        <span class="tag-chip">Component 4 · I</span>
+        <h3 class="subhead">Irregular Variation</h3>
+        <p>Short-term, erratic forces (strikes, sudden shocks, unusual weather anomalies) remain after adjusting for \(T, S,\) and \(C\).</p>
+        <p style="margin:0;">In the classical model, \(I\) is <strong>too unpredictable to be useful for forecasting</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide" id="slide-09" data-title="09. How to Estimate a Linear Trend">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 09 / 48</span><span class="dossier-meta">Linear Trend Estimation</span></div>
+      <span class="slide-num">SECTION 04</span>
+    </div>
+    <h2 class="slide-title">How to Estimate a Linear Trend via Ordinary Least Squares</h2>
+    <p class="standfirst">When long-term movement appears approximately linear, analysts fit a straight line using the method of least squares.</p>
+    <div class="eq-box">
+      <span class="eq-label">Equation (B.2) · Linear Trend Model</span>
+      \[ Y_t = A + Bt \qquad \text{(B.2)} \]
+      <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">where \(Y_t\) is the <strong>trend value</strong> at time \(t\) (e.g., \(t = 2009, 2010\)) that would result if only the trend were at work. The difference \(Y_{\text{actual}} - Y_t\) is the <strong>deviation from trend</strong>.</p>
+    </div>
+    <div class="two-col">
+      <div class="eq-box">
+        <span class="eq-label">Equation (B.3) · Least-Squares Slope \(b\)</span>
+        \[ b = \frac{\sum_{t=t_0}^{t_0+n-1} (S_t - \bar{S})(t - \bar{t})}{\sum_{t=t_0}^{t_0+n-1} (t - \bar{t})^2} \qquad \text{(B.3)} \]
+      </div>
+      <div class="eq-box">
+        <span class="eq-label">Equation (B.4) · Least-Squares Intercept \(a\)</span>
+        \[ a = \bar{S} - b\bar{t} \qquad \text{(B.4)} \]
+      </div>
+    </div>
+    <p>Here \(S_t\) is sales in year \(t\) (dependent variable), \(t_0\) is the earliest year (e.g., 1997), \(t_0+n-1\) is the latest year (e.g., 2011), \(b\) estimates \(B\), and \(a\) estimates \(A\).</p>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide" id="slide-10" data-title="10. ABC Corporation Trend &amp; Figure B.3">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 10 / 48</span><span class="dossier-meta">Worked Example · Figure B.3</span></div>
+      <span class="slide-num">SECTION 04</span>
+    </div>
+    <h2 class="slide-title">ABC Corporation Linear Trend (1997–2011) &amp; Figure B.3</h2>
+    <p class="standfirst">Applying Equations (B.3) and (B.4) to ABC Corporation&rsquo;s annual sales yields a steady upward trend line.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b3"></canvas></div>
+        <p class="chart-caption">Figure B.3 (Redrawn from PDF): Exact regression line \(S_t = -11,812 + 5.966t\) over 1997–2011; plotted actual scatter is schematic matching PDF visual.</p>
+      </div>
+      <div>
+        <div class="eq-box">
+          <span class="eq-label">Equation (B.5) · ABC Corporation Trend Line</span>
+          \[ S_t = -11,812 + 5.966t \qquad \text{(B.5)} \]
+        </div>
+        <div class="figure-card">
+          <h3 class="subhead">Key Definitions &amp; Interpretation</h3>
+          <ul>
+            <li><strong>Slope (\(b = 5.966\))</strong>: ABC&rsquo;s sales grew by an estimated <strong>$5.966 billion per year</strong> on average between 1997 and 2011.</li>
+            <li><strong>Trend Value</strong>: Value of \(S_t\) predicted by Equation (B.5) if only the trend existed (e.g., 1997: $102.1B; 2011: $185.6B).</li>
+            <li><strong>Deviation from Trend</strong>: Vertical gap between actual sales \(Y_t\) and the trend line \(S_t\).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide" id="slide-11" data-title="11. Nonlinear Trend: Quadratic Model">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 11 / 48</span><span class="dossier-meta">Nonlinear Trends · Quadratic</span></div>
+      <span class="slide-num">SECTION 05</span>
+    </div>
+    <h2 class="slide-title">How to Estimate a Nonlinear Trend: Quadratic Specification</h2>
+    <p class="standfirst">Many economic time series curve upward or downward rather than following a straight line.</p>
+    <div class="eq-box">
+      <span class="eq-label">Unnumbered Equation · Quadratic Trend Model</span>
+      \[ Y_t = A + B_1 t + B_2 t^2 \]
+    </div>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Estimation via Multiple Regression</h3>
+        <ul>
+          <li>Treat \(t\) and \(t^2\) as <strong>two independent variables</strong> in an ordinary multiple regression (Chapter 4 methods).</li>
+          <li>Standard statistical software estimates \(A\), \(B_1\), and \(B_2\) simultaneously.</li>
+          <li><strong>Model Selection Criterion</strong>: Compare goodness of fit (e.g., \(R^2\), \(t\)-statistic on \(B_2\)) to determine whether the quadratic trend fits significantly better than a linear trend.</li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Geometric Interpretation</h3>
+        <ul>
+          <li>If \(B_2 &gt; 0\): Curve bends upward (accelerating growth or troughing turnaround).</li>
+          <li>If \(B_2 &lt; 0\): Curve bends downward (diminishing growth or peaking saturation).</li>
+          <li>If \(B_2 = 0\): Reduces directly to the linear trend \(Y_t = A + B_1 t\).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide" id="slide-12" data-title="12. Nonlinear Trend: Exponential Model">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 12 / 48</span><span class="dossier-meta">Nonlinear Trends · Exponential</span></div>
+      <span class="slide-num">SECTION 05</span>
+    </div>
+    <h2 class="slide-title">Exponential Trends &amp; Logarithmic Linearization</h2>
+    <p class="standfirst">When a firm&rsquo;s sales grow at a constant percentage rate per year (e.g., 5% annually), an exponential curve fits best.</p>
+    <div class="two-col">
+      <div class="eq-box">
+        <span class="eq-label">Equation (B.6) · Exponential Trend</span>
+        \[ Y_t = a b^t \qquad \text{(B.6)} \]
+      </div>
+      <div class="eq-box">
+        <span class="eq-label">Equation (B.7) · Log-Linear Transformation</span>
+        \[ \log Y_t = A + B t \qquad \text{(B.7)} \]
+        <p style="margin:0;font-size:0.88rem;color:var(--on-surface-variant);">where \(A = \log a\) and \(B = \log b\).</p>
+      </div>
+    </div>
+    <div class="figure-card">
+      <h3 class="subhead">Estimation Steps &amp; Proof of Growth Rate \(r = b - 1\) (Footnote 3)</h3>
+      <ol>
+        <li>Take logarithms of both sides of (B.6) to obtain the linear regression Equation (B.7).</li>
+        <li>Estimate \(A\) and \(B\) by ordinary least squares using \(\log Y_t\) as the dependent variable.</li>
+        <li>Take antilogs of \(A\) and \(B\) to recover \(a\) and \(b\) in Equation (B.6).</li>
+        <li><strong>Constant Percentage Growth Proof</strong>: If \(Y\) grows at \(100r\%\) per year from base \(Y_0\), then \(Y_t = Y_0 (1 + r)^t\). Taking logs gives \(\log Y_t = \log Y_0 + [\log(1+r)]t\). Hence \(B = \log(1+r)\), its antilog \(b = 1 + r\), and therefore the average annual rate of increase is <strong>\(r = b - 1\)</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SLIDE 13 -->
+  <section class="slide" id="slide-13" data-title="13. Exponential Trend Graph (Figure B.4)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 13 / 48</span><span class="dossier-meta">Nonlinear Trends · Figure B.4</span></div>
+      <span class="slide-num">SECTION 05</span>
+    </div>
+    <h2 class="slide-title">Figure B.4: Exponential Trend Assuming \(b = 1.5,\; a = 1\)</h2>
+    <p class="standfirst">Constant percentage compounding (\(r = b - 1 = 50\%\) per period) produces increasingly steep absolute jumps.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b4"></canvas></div>
+        <p class="chart-caption">Figure B.4 (Exact data from PDF): \(Y_t = 1 \cdot (1.5)^t\) for \(t = 0, 1, 2, 3, 4\).</p>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Exact Values Plotted in Figure B.4</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time \(t\)</th><th class="num">Calculation</th><th class="num">\(Y_t\)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td class="num">\(1 \cdot (1.5)^0\)</td><td class="num">1.0000</td></tr>
+              <tr><td>1</td><td class="num">\(1 \cdot (1.5)^1\)</td><td class="num">1.5000</td></tr>
+              <tr><td>2</td><td class="num">\(1 \cdot (1.5)^2\)</td><td class="num">2.2500</td></tr>
+              <tr><td>3</td><td class="num">\(1 \cdot (1.5)^3\)</td><td class="num">3.3750</td></tr>
+              <tr><td>4</td><td class="num">\(1 \cdot (1.5)^4\)</td><td class="num">5.0625</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0;">Each period multiplies the previous level by \(b = 1.5\) (a constant <strong>50% growth rate</strong>), even though the dollar increment grows from +0.50 to +1.6875.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14 -->
+  <section class="slide" id="slide-14" data-title="14. Seasonal Variation: Causes &amp; Meaning">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 14 / 48</span><span class="dossier-meta">Seasonal Variation</span></div>
+      <span class="slide-num">SECTION 06</span>
+    </div>
+    <h2 class="slide-title">Seasonal Variation in Monthly &amp; Quarterly Data</h2>
+    <p class="standfirst">Decision makers working with sub-annual data must distinguish recurring seasonal swings from underlying trend and cycle.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Five Economic Drivers of Seasonality</h3>
+        <ul>
+          <li><strong>Weather</strong>: Soft drink sales surge in summer and drop in winter.</li>
+          <li><strong>Calendar Holidays</strong>: Christmas tree sales peak sharply in December.</li>
+          <li><strong>Industry Vacation Schedules</strong>: Plant shutdowns or peak vacation periods alter output.</li>
+          <li><strong>Tax Payment Dates</strong>: Cash flows and tax-prep services cluster around statutory deadlines.</li>
+          <li><strong>School Calendars</strong>: Back-to-school apparel, textbooks, and transit demand spike in late summer/autumn.</li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Definition: Seasonal Index</h3>
+        <p>The <strong>seasonal index</strong> shows the deviation of a particular month&rsquo;s (or quarter&rsquo;s) value from the value attributed to the trend and cyclical variation alone—corresponding to \(S\) in Equation (B.1).</p>
+        <p style="margin:0;"><strong>Soft Drink Executive Example</strong>: U.S. soft drink production in June runs <strong>5.9% higher</strong> (index 105.9) than trend and cycle alone predict, whereas December runs <strong>7.0% lower</strong> (index 93.0).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15 -->
+  <section class="slide" id="slide-15" data-title="15. Soft Drink Seasonal Index (Table B.1)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 15 / 48</span><span class="dossier-meta">Seasonal Index · Table B.1</span></div>
+      <span class="slide-num">SECTION 06</span>
+    </div>
+    <h2 class="slide-title">Table B.1: Seasonal Variation in U.S. Soft Drink Production</h2>
+    <p class="standfirst">Multiplying a trend-and-cycle baseline by the month&rsquo;s seasonal index converts it into an actual monthly forecast.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-b1">
+            <thead><tr><th>Month</th><th class="num">Seasonal Index</th><th>Month</th><th class="num">Seasonal Index</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="eq-box" style="margin-bottom:0;">
+          <span class="eq-label">Worked Application · Next January Forecast</span>
+          <p style="margin:0;">If trend + cycle indicate <strong>30 million gallons</strong> for next January (index = 93.4):</p>
+          \[ \text{Forecast} = 0.934 \times (30\text{ million}) = 28.02\text{ million gallons} \]
+        </div>
+      </div>
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-table-b1"></canvas></div>
+        <p class="chart-caption">Table B.1 data plotted: peak summer demand in July (112.4) and August (113.4); winter trough in February (89.3).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16 -->
+  <section class="slide" id="slide-16" data-title="16. Calculating Seasonal Variation (Quarterly Regression)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 16 / 48</span><span class="dossier-meta">Dummy-Variable Regression · Quarterly</span></div>
+      <span class="slide-num">SECTION 07</span>
+    </div>
+    <h2 class="slide-title">Calculating Seasonal Variation via Regression &amp; Dummy Variables</h2>
+    <p class="standfirst">When seasonal effects are additive rather than multiplicative, ordinary multiple regression isolates each quarter&rsquo;s shift.</p>
+    <div class="eq-box">
+      <span class="eq-label">Equation (B.8) · Quarterly Trend + Dummy-Variable Model</span>
+      \[ Y = A + B_1 t + B_2 Q_1 + B_3 Q_2 + B_4 Q_3 + e_t \qquad \text{(B.8)} \]
+      <p style="margin:0;font-size:0.88rem;color:var(--on-surface-variant);">where \(Q_1=1\) in Q1 (0 otherwise), \(Q_2=1\) in Q2 (0 otherwise), \(Q_3=1\) in Q3 (0 otherwise), Q4 is the omitted reference quarter, and \(e_t\) is the error term.</p>
+    </div>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Proof of Coefficient Meaning</h3>
+        <p>The <strong>expected value</strong> of an observation is its long-term mean value. For Q1 at time \(t\) vs. Q4 at time \(t+3\) in the same year:</p>
+        \[ E[Y_{Q1,t}] = A + B_1 t + B_2 \]
+        \[ E[Y_{Q4,t+3}] = A + B_1(t+3) \]
+        \[ (A + B_1 t + B_2) - [A + B_1(t + 3)] = B_2 - 3B_1 \]
+        <p style="margin:0;">Removing the trend effect (\(3B_1\)), <strong>\(B_2\) equals the Q1 minus Q4 expected difference</strong>; similarly \(B_3\) = Q2 minus Q4, and \(B_4\) = Q3 minus Q4.</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Additive vs. Multiplicative Note</h3>
+        <ul>
+          <li><strong>Dummy Variable</strong>: A binary variable taking only two values: 0 or 1.</li>
+          <li><strong>Additive Assumption</strong>: Equation (B.8) adds seasonal effects to the trend, unlike Equation (B.1) where \(S\) multiplies \(T\). Both methods are valid depending on the data.</li>
+          <li><strong>Footnote 4</strong>: Multiplicative seasonal indexes can alternatively be computed via a 4-quarter (or 12-month) moving average.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17 -->
+  <section class="slide" id="slide-17" data-title="17. Monthly Seasonal Regression (Equation B.9)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 17 / 48</span><span class="dossier-meta">Dummy-Variable Regression · Monthly</span></div>
+      <span class="slide-num">SECTION 07</span>
+    </div>
+    <h2 class="slide-title">Extending Seasonal Regression to Monthly Data</h2>
+    <p class="standfirst">With 12 months in a year, include 11 dummy variables (\(M_1\) through \(M_{11}\)) and omit December as the base month.</p>
+    <div class="eq-box">
+      <span class="eq-label">Equation (B.9) · Monthly Trend + 11 Dummy Variables</span>
+      \[ Y = A + B_1 t + B_2 M_1 + B_3 M_2 + \dots + B_{12} M_{11} + e_t \qquad \text{(B.9)} \]
+    </div>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Variable Definitions</h3>
+        <ul>
+          <li>\(Y\): Firm&rsquo;s sales in month \(t\)</li>
+          <li>\(t\): Time index (month counter)</li>
+          <li>\(M_1 = 1\) if January, 0 otherwise; \(M_2 = 1\) if February, 0 otherwise; \(\dots\); \(M_{11} = 1\) if November, 0 otherwise.</li>
+          <li>December sets \(M_1 = M_2 = \dots = M_{11} = 0\).</li>
+        </ul>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Interpreting \(B_2 \dots B_{12}\)</h3>
+        <ul>
+          <li><strong>\(B_2\)</strong>: Expected sales difference between <strong>January and December</strong> (trend removed).</li>
+          <li><strong>\(B_3\)</strong>: Expected difference between <strong>February and December</strong>.</li>
+          <li>\(\dots\)</li>
+          <li><strong>\(B_{12}\)</strong>: Expected difference between <strong>November and December</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 18 -->
+  <section class="slide" id="slide-18" data-title="18. Problem Solved: NC Memorial Hospital Blood Tests">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 18 / 48</span><span class="dossier-meta">Problem Solved · Healthcare Operations</span></div>
+      <span class="slide-num">SECTION 07</span>
+    </div>
+    <h2 class="slide-title">Problem Solved: Forecasting Demand for Blood Tests</h2>
+    <p class="standfirst">North Carolina Memorial Hospital (now UNC Hospitals) built a monthly seasonal-regression model for lab test volume.</p>
+    <div class="eq-box">
+      <span class="eq-label">Hospital Demand Equation (Unnumbered)</span>
+      \[ Q = A + B_1 t + B_2 M_1 + B_3 M_2 + \dots + B_{12} M_{11} + e_t \]
+    </div>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Questions (a)–(d)</h3>
+        <ol type="a">
+          <li>Indicate how one can estimate \(A, B_1, B_2, \dots, B_{12}\).</li>
+          <li>Potential patients are reluctant to seek medical care during Christmas holidays. Should \(B_2\) be positive or negative? Why?</li>
+          <li>Why are these forecasts useful to plan employee vacation schedules and order supplies?</li>
+          <li>Forecast errors averaged only ~4.4%, outperforming exponential smoothing. Will this model <em>always</em> outperform exponential smoothing?</li>
+        </ol>
+      </div>
+      <div class="solution-panel">
+        <h3 class="subhead" style="margin-top:0;">Worked Textbook Solutions</h3>
+        <ol type="a">
+          <li><strong>Multiple regression</strong> with \(Q\) as the dependent variable and \(t, M_1, M_2, \dots, M_{11}\) as independent variables.</li>
+          <li><strong>Positive</strong>: \(B_2\) measures January minus December expected tests (trend removed). Holiday avoidance depresses December below January, so Jan &gt; Dec \(\implies B_2 &gt; 0\).</li>
+          <li>Accurate demand forecasts let managers estimate required lab staff and test-kit supply quantities across months, guiding vacation scheduling and purchasing.</li>
+          <li><strong>No</strong>: Different forecasting techniques excel in different datasets; no single technique is universally superior.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 19 -->
+  <section class="slide" id="slide-19" data-title="19. Cyclical Variation &amp; Figure B.5 (U.S. GDP)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 19 / 48</span><span class="dossier-meta">Cyclical Variation · Figure B.5</span></div>
+      <span class="slide-num">SECTION 08</span>
+    </div>
+    <h2 class="slide-title">Cyclical Variation &amp; Figure B.5: U.S. GDP vs. Potential GDP (1980–2010)</h2>
+    <p class="standfirst">Real output has grown more than 3.5&times; over 30 years, yet periodically drops below full-employment capacity during recessions.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b5"></canvas></div>
+        <p class="chart-caption">Figure B.5 (Redrawn schematically from PDF; Source: CBO, Jan 2011). Actual vs. Potential GDP (1987 dollars scale 0–19) with post-2010 projected convergence.</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Key Macroeconomic Concepts</h3>
+        <ul>
+          <li><strong>Full-Employment Level of GDP</strong>: Total goods and services producible at full employment (Potential GDP).</li>
+          <li><strong>Historical Recessions</strong>: National output declined in <strong>1981–1982</strong>, <strong>1990–1991</strong>, and fell sharply below full-employment GDP in <strong>2008–2009</strong> (after booming in the mid-2000s).</li>
+          <li><strong>Footnote 5</strong>: During inflationary pressure, actual output may temporarily exceed potential GDP.</li>
+          <li><strong>Irregular Cycles</strong>: Cycles are far from uniform in length or amplitude, yet many firm-level series move with them.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 20 -->
+  <section class="slide" id="slide-20" data-title="20. Four Phases of Business Fluctuations (Figure B.6)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 20 / 48</span><span class="dossier-meta">Business Cycle Phases · Figure B.6</span></div>
+      <span class="slide-num">SECTION 08</span>
+    </div>
+    <h2 class="slide-title">Figure B.6: The Four Phases of Business Fluctuations</h2>
+    <p class="standfirst">Cycles are defined by deviations of actual GDP from full-employment GDP (or from long-term trend, Footnote 6).</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b6"></canvas></div>
+        <p class="chart-caption">Figure B.6 (Redrawn schematically from PDF): Deviation of actual GDP from full-employment GDP across two stylized cycles.</p>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Definitions of the Four Phases</h3>
+        <ul>
+          <li><strong>Trough</strong>: Point where national output is <em>lowest</em> relative to full-employment GDP.</li>
+          <li><strong>Expansion</strong>: Subsequent phase during which national output <em>rises</em> (after a trough).</li>
+          <li><strong>Peak</strong>: Point where national output is <em>highest</em> relative to full-employment GDP.</li>
+          <li><strong>Recession</strong>: Subsequent phase during which national output <em>falls</em> (after a peak).</li>
+        </ul>
+        <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">Different series turn at different times—some turn before GDP, enabling leading-indicator analysis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 21 -->
+  <section class="slide" id="slide-21" data-title="21. Elementary Forecasting: ABC 2012 &amp; Figure B.7">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 21 / 48</span><span class="dossier-meta">Elementary Forecasting · Figure B.7</span></div>
+      <span class="slide-num">SECTION 09</span>
+    </div>
+    <h2 class="slide-title">Elementary Forecasting: Simple Trend Extrapolation (Figure B.7)</h2>
+    <p class="standfirst">Even among small firms, roughly three-quarters rely on elementary extrapolation—crude first approximations, yet widely used.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b7"></canvas></div>
+        <p class="chart-caption">Figure B.7 (Redrawn from PDF): ABC Corporation 1997–2011 trend extrapolated to 2012 ($191.6 billion).</p>
+      </div>
+      <div>
+        <div class="eq-box">
+          <span class="eq-label">Worked Example · ABC Corporation 2012 Forecast</span>
+          <p style="margin:0 0 0.5rem;">From Equation (B.5), \(S_t = -11,812 + 5.966t\). Substitute \(t = 2012\):</p>
+          \[ S_{2012} = -11,812 + 5.966(2012) = 191.6 \]
+          <p style="margin:0.4rem 0 0;"><strong>2012 Forecast = $191.6 billion</strong> (note: \(-11,812 + 12,003.592 = 191.592 \approx 191.6\)).</p>
+        </div>
+        <div class="aside-box">
+          <p style="margin:0;"><strong>Core Principle:</strong> Because businesses must make decisions about the future anyway, they make <em>implicit</em> forecasts if not explicit ones—so the real question is <em>how best</em> to forecast, not whether to forecast.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 22 -->
+  <section class="slide" id="slide-22" data-title="22. Clothing Manufacturer 2012 Forecast (Table B.2)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 22 / 48</span><span class="dossier-meta">Elementary Forecasting · Table B.2</span></div>
+      <span class="slide-num">SECTION 09</span>
+    </div>
+    <h2 class="slide-title">Table B.2: Monthly Forecast Combining Trend &amp; Seasonal Index</h2>
+    <p class="standfirst">Clothing manufacturer (1981–2011 data): \(S_t = 12,030 + 41t\) ($000s), where \(t\) is months from January 2011.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-b2">
+            <thead>
+              <tr>
+                <th>Month (2012)</th>
+                <th class="num">\(t\)</th>
+                <th class="num">Trend Value ($000s)</th>
+                <th class="num">Seasonal Index</th>
+                <th class="num">Forecast Sales ($000s)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="figure-card" style="margin-bottom:var(--space-md);">
+          <div class="chart-box" style="min-height:240px;height:250px;"><canvas id="chart-table-b2"></canvas></div>
+          <p class="chart-caption">Table B.2: Smooth linear trend vs. multiplicative seasonal forecast (\(\text{Trend} \times \text{Index} / 100\)).</p>
+        </div>
+        <div class="aside-box">
+          <p style="margin:0;font-size:0.92rem;"><strong>Limitation:</strong> This is purely mechanical extrapolation assuming past trend and seasonality persist and cyclical forces (\(C\)) do not shift dramatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 23 -->
+  <section class="slide" id="slide-23" data-title="23. Leading, Coincident &amp; Lagging Indicators">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 23 / 48</span><span class="dossier-meta">Leading Indicators · NBER</span></div>
+      <span class="slide-num">SECTION 10</span>
+    </div>
+    <h2 class="slide-title">How Leading Indicators Are Used to Spot Turning Points</h2>
+    <p class="standfirst">The National Bureau of Economic Research (NBER) classifies economic series by whether they turn before, at, or after GDP.</p>
+    <div class="three-col">
+      <div class="figure-card">
+        <span class="tag-chip">Leading Series</span>
+        <h3 class="subhead">Turn Before GDP</h3>
+        <p>Go down <em>before</em> the peak and up <em>before</em> the trough.</p>
+        <ul>
+          <li>New orders for durable goods</li>
+          <li>Average workweek</li>
+          <li>Building contracts</li>
+          <li>Stock prices &amp; certain wholesale prices</li>
+          <li>Initial claims for unemployment insurance (Footnote 7: rise before peak, fall before trough)</li>
+        </ul>
+      </div>
+      <div class="figure-card">
+        <span class="tag-chip">Coincident Series</span>
+        <h3 class="subhead">Move With GDP</h3>
+        <p>Go down <em>at</em> the peak and up <em>at</em> the trough.</p>
+        <ul>
+          <li>Employment</li>
+          <li>Industrial production</li>
+          <li>Corporate profits</li>
+          <li>Gross Domestic Product (GDP)</li>
+        </ul>
+      </div>
+      <div class="figure-card">
+        <span class="tag-chip">Lagging Series</span>
+        <h3 class="subhead">Turn After GDP</h3>
+        <p>Go down <em>after</em> the peak and up <em>after</em> the trough.</p>
+        <ul>
+          <li>Retail sales</li>
+          <li>Manufacturers&rsquo; inventories</li>
+          <li>Personal income</li>
+        </ul>
+      </div>
+    </div>
+    <div class="aside-box" style="margin-top:var(--space-md);">
+      <p style="margin:0;"><strong>Track Record &amp; Limitations:</strong> Many leading indicators turning down signals an impending peak; many turning up signals a trough. However, they sometimes emit <strong>false signals</strong> (e.g., <strong>1952</strong> and <strong>1962</strong>, when indicators fell without a subsequent recession), or turn too early before peaks / too late before troughs. <em>The Conference Board</em> (conference-board.org) publishes U.S. and international Business Cycle Indicators.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 24 -->
+  <section class="slide" id="slide-24" data-title="24. Econometric Models: Single-Equation Auto Output">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 24 / 48</span><span class="dossier-meta">Econometric Models</span></div>
+      <span class="slide-num">SECTION 11</span>
+    </div>
+    <h2 class="slide-title">How Econometric Models Are Used: Single-Equation Example</h2>
+    <p class="standfirst">Modern managerial forecasting relies on regression equations linking a target variable to causal economic drivers.</p>
+    <div class="eq-box">
+      <span class="eq-label">Unnumbered Equation · Federal Reserve Bank of New York Auto Output Model</span>
+      \[ A = -22,302 + 12.9D - 97.8I - 19.9R + 230P + 6.0N \]
+    </div>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Variables in the Model</h3>
+        <ul>
+          <li>\(A\): Quantity of automobiles produced quarterly by U.S. auto firms</li>
+          <li>\(D\): Real disposable income (+12.9 effect: higher income boosts demand)</li>
+          <li>\(I\): Prime interest rate (&minus;97.8 effect: higher borrowing costs cut output)</li>
+          <li>\(R\): Inventory-sales ratio (&minus;19.9 effect: bloated lots reduce production)</li>
+          <li>\(P\): Auto price (+230 supply response)</li>
+          <li>\(N\): Nonauto price level (+6.0 substitution/price effect)</li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Forecasting Workflow</h3>
+        <ol>
+          <li>Estimate parameters from historical data via multiple regression.</li>
+          <li>Forecast next quarter&rsquo;s independent variables (\(D, I, R, P, N\)).</li>
+          <li>Substitute those values into the equation to predict quarterly auto production \(A\).</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 25 -->
+  <section class="slide" id="slide-25" data-title="25. Problem Solved: CEMCO Cement Shipments">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 25 / 48</span><span class="dossier-meta">Problem Solved · Oligopoly Pricing &amp; Demand</span></div>
+      <span class="slide-num">SECTION 11</span>
+    </div>
+    <h2 class="slide-title">Problem Solved: Forecasting Shipments of Cement by CEMCO</h2>
+    <p class="standfirst">CEMCO shipped 453,000 tons this year. Its econometric model links firm shipments to national construction and rival pricing.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">CEMCO Model &amp; Scenario Forecasts (000s tons)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Assumed Future Change in CEMCO&rsquo;s Price</th><th class="num">Next Year</th><th class="num">Year After Next</th></tr></thead>
+            <tbody>
+              <tr><td>No price change</td><td class="num">468</td><td class="num">457</td></tr>
+              <tr><td>10% price increase</td><td class="num">306</td><td class="num">296</td></tr>
+              <tr><td>10% price decrease</td><td class="num">473</td><td class="num">459</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol type="a">
+          <li>Did CEMCO expect residential construction &amp; business fixed investment to be higher in the year after next than next year?</li>
+          <li>For price increases, is cement demand price elastic or inelastic?</li>
+          <li>Is price elasticity lower for price decreases than price increases, and why?</li>
+        </ol>
+      </div>
+      <div class="solution-panel">
+        <h3 class="subhead" style="margin-top:0;">Worked Textbook Solutions</h3>
+        <ol type="a">
+          <li><strong>No</strong>: Higher construction &amp; investment would raise national shipments and CEMCO&rsquo;s baseline shipments (under no price change). Instead, CEMCO forecasts a decline from 468k to 457k tons.</li>
+          <li><strong>Price elastic</strong>: A +10% price increase cuts next-year shipments from 468k to 306k (&minus;34.6%, roughly one-third)—so \(|\varepsilon_P| &gt; 1\).</li>
+          <li><strong>Yes</strong>: A &minus;10% price cut raises shipments only slightly (468k to 473k, +1.1%). This kinked response is reasonable because rivals <em>match price cuts</em> (limiting market-share gains) but <em>do not match price hikes</em>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 26 -->
+  <section class="slide" id="slide-26" data-title="26. Multiequation Models &amp; Econometric Definition">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 26 / 48</span><span class="dossier-meta">Multiequation Models</span></div>
+      <span class="slide-num">SECTION 11</span>
+    </div>
+    <h2 class="slide-title">Multiequation Econometric Models: Wharton &amp; Corporate Systems</h2>
+    <p class="standfirst">Large-scale systems model simultaneous feedback across households, firms, prices, wages, and interest rates.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Formal Definition</h3>
+        <p>An <strong>econometric model</strong> is a system of equations (or a single equation) estimated from past data used to forecast economic and business variables.</p>
+        <p style="margin:0;">Its essence is that it <strong>blends economic theory with modern statistical methods</strong>.</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Pioneering Examples</h3>
+        <ul>
+          <li><strong>Wharton Model</strong>: Pioneering macroeconomic model containing hundreds of equations explaining household expenditures, business investment, aggregate output &amp; employment, wages, prices, and interest rates.</li>
+          <li><strong>Corporate Models</strong>: Major firms like <strong>General Electric</strong> built their own multiequation models.</li>
+          <li><strong>Caveat</strong>: Even large models have an imperfect forecasting record and remain fallible, yet continue to guide business and government decisions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 27 -->
+  <section class="slide" id="slide-27" data-title="27. Purvere Corporation: Model Equations (B.10–B.12)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 27 / 48</span><span class="dossier-meta">Multiequation Case · Equations B.10–B.12</span></div>
+      <span class="slide-num">SECTION 12</span>
+    </div>
+    <h2 class="slide-title">The Purvere Corporation: Three-Equation Aircraft Revenue Model</h2>
+    <p class="standfirst">Purvere earns revenue from equipment sales (\(E_t\)), servicing (\(S_t\)), and accessories (\(A_t\)) (all in $ millions; \(G_t\) in $ billions).</p>
+    <div class="eq-box">
+      <span class="eq-label">Equations (B.10), (B.11), (B.12) · Structural System</span>
+      \[ E_t = 100 - 4P_t + 0.02G_t \qquad \text{(B.10)} \]
+      \[ S_t = 10 + 0.05E_{t-1} \qquad \text{(B.11)} \]
+      \[ A_t = 25 + 0.1Y_t \qquad \text{(B.12)} \]
+      \[ Y_t = E_t + S_t + A_t \]
+    </div>
+    <div class="three-col">
+      <div class="figure-card">
+        <span class="tag-chip">Equipment · (B.10)</span>
+        <p style="margin-top:0.5rem;margin-bottom:0;">Inversely related to Purvere&rsquo;s equipment price \(P_t\) (\(-4P_t\)) and directly related to GDP \(G_t\) (\(+0.02G_t\)).</p>
+      </div>
+      <div class="figure-card">
+        <span class="tag-chip">Service · (B.11)</span>
+        <p style="margin-top:0.5rem;margin-bottom:0;">Directly related to <em>last year&rsquo;s</em> equipment sales \(E_{t-1}\), because aircraft are serviced about a year after purchase.</p>
+      </div>
+      <div class="figure-card">
+        <span class="tag-chip">Accessories · (B.12)</span>
+        <p style="margin-top:0.5rem;margin-bottom:0;">Simultaneous link: accessory sales depend directly on current total sales \(Y_t\) (\(+0.1Y_t\)).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 28 -->
+  <section class="slide" id="slide-28" data-title="28. Purvere Corporation: Reduced Form &amp; Forecast (B.13)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 28 / 48</span><span class="dossier-meta">Multiequation Case · Equation B.13</span></div>
+      <span class="slide-num">SECTION 12</span>
+    </div>
+    <h2 class="slide-title">Purvere Corporation: Step-by-Step Solution &amp; Macro Linkage</h2>
+    <p class="standfirst">Substituting (B.10)–(B.12) into \(Y_t\) eliminates simultaneous feedback and links firm sales to a macro GDP forecast.</p>
+    <div class="asymmetric-col">
+      <div>
+        <div class="eq-box" style="margin-top:0;">
+          <span class="eq-label">Derivation &amp; Equation (B.13)</span>
+          \[ Y_t = E_t + S_t + A_t = (100 + 10 + 25) - 4P_t + 0.02G_t + 0.05E_{t-1} + 0.1Y_t \]
+          \[ (1 - 0.1)Y_t = 135 - 4P_t + 0.02G_t + 0.05E_{t-1} \]
+          \[ Y_t = \frac{1}{0.9}(135 - 4P_t + 0.02G_t + 0.05E_{t-1}) \qquad \text{(B.13)} \]
+        </div>
+        <div class="figure-card">
+          <h3 class="subhead">Worked Forecast (\(P_t = 10,\; E_{t-1} = 100,\; G_t = 6,250\))</h3>
+          <p style="margin-bottom:0.4rem;">1. Insert \(P_t = 10\) and \(E_{t-1} = 100\): \(Y_t = \frac{1}{0.9}[135 - 4(10) + 0.05(100) + 0.02G_t] = \frac{1}{0.9}(100 + 0.02G_t)\).</p>
+          <p style="margin-bottom:0;">2. Insert Wharton GDP forecast \(G_t = \$6,250\text{B}\): \(Y_t = \frac{1}{0.9}[100 + 0.02(6,250)] = \frac{225}{0.9} = \mathbf{\$250\text{ million}}\).</p>
+        </div>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Interactive Purvere Model Simulator</h3>
+        <div class="controls-grid">
+          <div class="field"><label for="purv-p">Price \(P_t\) ($M)</label><input id="purv-p" type="number" step="0.5" value="10" oninput="calcPurvere()"></div>
+          <div class="field"><label for="purv-e1">Prior Equip. \(E_{t-1}\) ($M)</label><input id="purv-e1" type="number" step="5" value="100" oninput="calcPurvere()"></div>
+          <div class="field"><label for="purv-g">Forecast GDP \(G_t\) ($B)</label><input id="purv-g" type="number" step="100" value="6250" oninput="calcPurvere()"></div>
+        </div>
+        <div class="kpi-row" style="margin-bottom:0;">
+          <div class="kpi-card"><span class="kpi-label">Equip. \(E_t\)</span><span class="kpi-value" id="purv-et">$185.0M</span></div>
+          <div class="kpi-card"><span class="kpi-label">Service \(S_t\)</span><span class="kpi-value" id="purv-st">$15.0M</span></div>
+          <div class="kpi-card"><span class="kpi-label">Access. \(A_t\)</span><span class="kpi-value" id="purv-at">$50.0M</span></div>
+          <div class="kpi-card"><span class="kpi-label">Total \(Y_t\)</span><span class="kpi-value" id="purv-yt">$250.0M</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 29 -->
+  <section class="slide" id="slide-29" data-title="29. Study Your Residuals &amp; Figure B.8">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 29 / 48</span><span class="dossier-meta">Diagnostics · Figure B.8</span></div>
+      <span class="slide-num">SECTION 13</span>
+    </div>
+    <h2 class="slide-title">&ldquo;Study Your Residuals&rdquo;: Diagnosing Omitted Variables (Figure B.8)</h2>
+    <p class="standfirst">Nobel laureate Paul A. Samuelson: &ldquo;To the scientific forecaster I say, &lsquo;Always study your residuals.&rsquo;&rdquo;</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b8"></canvas></div>
+        <p class="chart-caption">Figure B.8 (Redrawn schematically from PDF): Residuals (forecast errors) 1999–2011—negative in 1999 &amp; 2007 (small sales force); positive in 2003 &amp; 2010 (large sales force).</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Why Residuals Matter</h3>
+        <ul>
+          <li><strong>Definition</strong>: A <em>residual</em> is the difference between actual observed sales and what the model predicted.</li>
+          <li><strong>Diagnostic Clue</strong>: Large positive residuals in 2003 &amp; 2010 coincided with an unusually large sales force; large negative residuals in 1999 &amp; 2007 coincided with a small sales force.</li>
+          <li><strong>Actionable Fix</strong>: If sales-force size is missing from the model, add it as an independent variable—systematically reducing future errors.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 30 -->
+  <section class="slide" id="slide-30" data-title="30. Chapter Summary (Points 1–6)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 30 / 48</span><span class="dossier-meta">Chapter Summary</span></div>
+      <span class="slide-num">SECTION 14</span>
+    </div>
+    <h2 class="slide-title">Summary of Appendix B Key Takeaways</h2>
+    <p class="standfirst">Six core principles synthesized from Allen, Doherty &amp; Weigelt (2012).</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <p><span class="slide-num">01</span> <strong>Time-Series Decomposition:</strong> While surveys are useful, major firms rely on quantitative time series decomposed into <em>trend, seasonal variation, cyclical variation,</em> and <em>irregular movements</em>.</p>
+        <p><span class="slide-num">02</span> <strong>Linear vs. Nonlinear Trends:</strong> Simple regression fits linear trends; multiple regression with \(t, t^2\) fits quadratic trends; regressing \(\log Y_t\) on \(t\) fits constant-percentage-growth exponential trends.</p>
+        <p style="margin:0;"><span class="slide-num">03</span> <strong>Seasonal Indexes &amp; Dummies:</strong> Monthly seasonal indexes measure departures from trend and cycle and can be estimated via regression with dummy variables.</p>
+      </div>
+      <div class="figure-card">
+        <p><span class="slide-num">04</span> <strong>Cyclical Turning Points:</strong> Leading indicators fall before peaks and rise before troughs. Though imperfect, they supplement more sophisticated forecasts.</p>
+        <p><span class="slide-num">05</span> <strong>Elementary Extrapolation:</strong> Simple trend extrapolation (plus multiplicative or additive seasonal effects) is a mechanical projection of past patterns into the future.</p>
+        <p style="margin:0;"><span class="slide-num">06</span> <strong>Econometric Models:</strong> Modern analysts increasingly use single- or multi-equation econometric systems (e.g., FRBNY auto model, CEMCO, GE, Wharton) linking causal variables.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 31 -->
+  <section class="slide" id="slide-31" data-title="31. Appendix: Exponential Smoothing Concept">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 31 / 48</span><span class="dossier-meta">Appendix · Exponential Smoothing</span></div>
+      <span class="slide-num">SECTION 15</span>
+    </div>
+    <h2 class="slide-title">Appendix: Exponential Smoothing &amp; Geometric Weights</h2>
+    <p class="standfirst">The trend value at time \(t\) is a weighted average of all previous observations, with weights declining geometrically backward in time.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Geometric Weighting Structure</h3>
+        <ul>
+          <li>Weight on observation at \(t\): \(u\)</li>
+          <li>Weight on \(t-1\): \((1 - u)u\)</li>
+          <li>Weight on \(t-2\): \((1 - u)^2 u\)</li>
+          <li>Weight on \(t-3\): \((1 - u)^3 u\)</li>
+          <li>Weight on earliest period \(0\): \((1 - u)^t\)</li>
+        </ul>
+        <p style="margin:0;">Each step backward multiplies the weight by \((1 - u)\).</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Choosing the Smoothing Constant \(u \in [0, 1]\)</h3>
+        <ul>
+          <li><strong>Definition</strong>: \(u\) is an arbitrary constant between 0 and 1 chosen by the manager.</li>
+          <li><strong>High \(u\) (near 1)</strong>: Past values receive little weight relative to the latest observation—reacts <em>quickly</em> to level shifts.</li>
+          <li><strong>Low \(u\) (near 0)</strong>: Past values retain heavy weight—recommended when the series has substantial <em>random variation</em> to avoid overreacting to noise in \(Y(t)\).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 32 -->
+  <section class="slide" id="slide-32" data-title="32. Exponential Smoothing Example &amp; Figure B.9">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 32 / 48</span><span class="dossier-meta">Appendix · Equation B.14 &amp; Figure B.9</span></div>
+      <span class="slide-num">SECTION 15</span>
+    </div>
+    <h2 class="slide-title">Worked Example (\(u = 0.5\)), Equation (B.14) &amp; Figure B.9</h2>
+    <p class="standfirst">Five-year sales: $2M, $6M, $6M, $4M, $8M. Recursive updating needs only last period&rsquo;s smoothed value \(S_{t-1}\).</p>
+    <div class="asymmetric-col">
+      <div>
+        <div class="eq-box" style="margin-top:0;">
+          <span class="eq-label">Equation (B.14) · Recursive Exponential Smoothing</span>
+          \[ S_t = u Y(t) + (1 - u) S_{t-1} \qquad \text{(B.14)} \]
+        </div>
+        <div class="figure-card">
+          <h3 class="subhead">Step-by-Step Calculation (\(u = 0.5\))</h3>
+          <ul style="font-size:0.92rem;">
+            <li>\(S_0 = 2\)</li>
+            <li>\(S_1 = (0.5)(6) + (1 - 0.5)(2) = \mathbf{4}\)</li>
+            <li>\(S_2 = (0.5)(6) + (1 - 0.5)(0.5)(6) + (1 - 0.5)^2(2) = \mathbf{5}\)</li>
+            <li>\(S_3 = (0.5)(4) + (0.5)^2(6) + (0.5)^3(6) + (0.5)^3(2) = \mathbf{4.5}\)</li>
+            <li>\(S_4 = (0.5)(8) + (0.5)^2(4) + (0.5)^3(6) + (0.5)^4(6) + (0.5)^4(2) = \mathbf{6.25}\)</li>
+            <li><strong>Year 6 ($10M)</strong>: \(S_5 = (0.5)(10) + (0.5)(6.25) = \mathbf{8.125}\) ($8.125M)</li>
+          </ul>
+          <p style="margin:0;font-size:0.86rem;color:var(--on-surface-variant);"><strong>Footnote 9 Proof:</strong> Repeatedly substituting \(S_{t-1} = uY(t-1)+(1-u)S_{t-2}\) expands (B.14) into the exact geometric weighted sum.</p>
+        </div>
+      </div>
+      <div class="figure-card">
+        <div class="chart-box"><canvas id="chart-fig-b9"></canvas></div>
+        <p class="chart-caption">Figure B.9 (Exact data from PDF): Actual sales (2, 6, 6, 4, 8) vs. Exponentially smoothed (2, 4, 5, 4.5, 6.25) across Years 1–5.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 33 -->
+  <section class="slide" id="slide-33" data-title="33. Forecasting with Exponential Smoothing (Equation B.15)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 33 / 48</span><span class="dossier-meta">Appendix · Equation B.15</span></div>
+      <span class="slide-num">SECTION 15</span>
+    </div>
+    <h2 class="slide-title">Forecasting Based on Exponential Smoothing: Equation (B.15)</h2>
+    <p class="standfirst">Cheap, fast, mechanical forecasting ideal for inventory control systems tracking hundreds or thousands of items.</p>
+    <div class="eq-box">
+      <span class="eq-label">Equation (B.15) · Exponential Smoothing Forecast</span>
+      \[ F_t = u A(t - 1) + (1 - u) F_{t-1} \qquad \text{(B.15)} \]
+      <p style="margin:0;font-size:0.88rem;color:var(--on-surface-variant);">where \(A(t-1)\) is actual value at \(t-1\) and \(F_t\) is the forecast for time \(t\) (often \(u \le 0.3\)).</p>
+    </div>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <h3 class="subhead">Worked Example (\(u = 0.2\), \(A_1 = 2,\; F_1 = 2\))</h3>
+        <ul>
+          <li><strong>Year 2 Forecast</strong>: \(F_2 = 0.2(2) + 0.8(2) = \mathbf{2.00}\) ($2M)</li>
+          <li>Actual Year 2 = $6M \(\implies\) <strong>Year 3 Forecast</strong>: \(F_3 = 0.2(6) + 0.8(2) = \mathbf{2.80}\) ($2.8M)</li>
+          <li>Actual Year 3 = $6M \(\implies\) <strong>Year 4 Forecast</strong>: \(F_4 = 0.2(6) + 0.8(2.8) = \mathbf{3.44}\) ($3.44M)</li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Interactive Smoothing Constant \(u\) Explorer</h3>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="exp-u">Smoothing Constant \(u\) (0.05 – 0.95)</label>
+            <input id="exp-u" type="number" min="0.05" max="0.95" step="0.05" value="0.20" oninput="calcExpForecast()">
+          </div>
+        </div>
+        <div class="kpi-row" style="margin-bottom:0;">
+          <div class="kpi-card"><span class="kpi-label">\(F_2\)</span><span class="kpi-value" id="exp-f2">2.00</span></div>
+          <div class="kpi-card"><span class="kpi-label">\(F_3\)</span><span class="kpi-value" id="exp-f3">2.80</span></div>
+          <div class="kpi-card"><span class="kpi-label">\(F_4\)</span><span class="kpi-value" id="exp-f4">3.44</span></div>
+          <div class="kpi-card"><span class="kpi-label">\(F_5\) (if \(A_4=4\))</span><span class="kpi-value" id="exp-f5">3.55</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 34 -->
+  <section class="slide" id="slide-34" data-title="34. Problem 1: Southeast Interstate Motel">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 34 / 48</span><span class="dossier-meta">End-of-Chapter Problem 1</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 1: Seasonal Index for Interstate Motel Occupancy</h2>
+    <p class="standfirst">Tourists and commercial truckers drive occupancy along a major Southeast interstate highway (Bettegowda, 1991).</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-p1">
+            <thead><tr><th>Month</th><th class="num">Index</th><th>Month</th><th class="num">Index</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <ol type="a" style="margin-bottom:0;">
+          <li>Is there pronounced seasonal variation? By what % does peak-month occupancy exceed the lowest month?</li>
+          <li>What factors drive this pattern, and why might the 2008–2009 recession alter the seasonal index?</li>
+          <li>How could the motel manager use this seasonal index?</li>
+        </ol>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 1)</h3>
+        <ol type="a">
+          <li><strong>Yes—pronounced seasonality.</strong> Peak is <strong>August (117.4)</strong>; lowest is <strong>January (74.8)</strong>.
+            \[ \frac{117.4 - 74.8}{74.8} \times 100\% = \mathbf{56.95\%} \text{ higher in August} \]</li>
+          <li><strong>Drivers:</strong> Summer family travel &amp; school vacations boost Jun–Aug, while winter months see fewer tourists. A recession cuts discretionary summer leisure travel more sharply than steady commercial trucking, flattening summer peaks relative to winter.</li>
+          <li><strong>Managerial Use:</strong> Schedule housekeeping/front-desk staffing &amp; seasonal hires for Apr–Aug, schedule major renovations/maintenance in Dec–Feb, and apply dynamic room pricing &amp; off-peak promotions.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 35 -->
+  <section class="slide" id="slide-35" data-title="35. Problem 2: Carbide Corporation (1997–2012)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 35 / 48</span><span class="dossier-meta">End-of-Chapter Problem 2</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 2: Carbide Corporation Linear vs. Exponential Trends</h2>
+    <p class="standfirst">Fit linear and exponential trends to 1997–2012 sales ($B) and evaluate out-of-sample accuracy for 2020 and 2025.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-p2">
+            <thead><tr><th>Year</th><th class="num">Sales ($B)</th><th>Year</th><th class="num">Sales ($B)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="chart-box" style="min-height:220px;height:230px;"><canvas id="chart-p2"></canvas></div>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 2)</h3>
+        <div id="p2-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 36 -->
+  <section class="slide" id="slide-36" data-title="36. Problem 3: Milton Company Deseasonalization">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 36 / 48</span><span class="dossier-meta">End-of-Chapter Problem 3</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 3: Milton Company Deseasonalized Sales (2011)</h2>
+    <p class="standfirst">Dividing monthly sales by \((\text{Seasonal Index} / 100)\) removes seasonal distortion to reveal underlying trend and cycle.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-p3">
+            <thead><tr><th>Month</th><th class="num">Seasonal Index</th><th class="num">2011 Sales ($M)</th><th class="num">Deseasonalized ($M)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 3)</h3>
+        <ol type="a">
+          <li><strong>Why dividing removes seasonality:</strong> Under \(Y = T \cdot S \cdot C \cdot I\), dividing actual sales \(Y\) by \(S\) (index/100) leaves \(T \cdot C \cdot I\), stripping away the recurring seasonal factor.</li>
+          <li><strong>Deseasonalized 2011 Series (shown in table):</strong> Rises steadily from $2.58M (Jan) and $2.50M (Feb) to a peak of <strong>$3.17M in July</strong>, then softens to $2.87M by December.</li>
+          <li><strong>Managerial Value:</strong> Without deseasonalizing, August–October raw sales ($3.1M–$3.2M) look strong, masking a genuine underlying softening after July. Managers spot turning points early.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 37 -->
+  <section class="slide" id="slide-37" data-title="37. Problem 4: Secane Chemical Company (2013)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 37 / 48</span><span class="dossier-meta">End-of-Chapter Problem 4</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 4: Secane Chemical Company 2013 Monthly Forecast</h2>
+    <p class="standfirst">Trend: \(S_t = 21.3 + 1.3t\) ($M/month), where \(t\) is measured in months from January 2012 (\(t = 12 \dots 23\) for 2013).</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-p4">
+            <thead><tr><th>Month (2013)</th><th class="num">\(t\)</th><th class="num">Trend \(S_t\)</th><th class="num">Index</th><th class="num">Forecast ($M)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 4)</h3>
+        <ol type="a">
+          <li><strong>2013 Monthly Forecast (left table):</strong> Each month computes \(\text{Trend} = 21.3 + 1.3t\) multiplied by \(\text{Seasonal Index}/100\). August peaks at <strong>$64.08M</strong> (strong upward trend + seasonal index 139).</li>
+          <li><strong>Why Managers Need This:</strong> Guides chemical raw-material procurement, batch production runs, warehouse capacity, temporary labor scheduling, and working-capital cash budgeting across volatile peak/trough months.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 38 -->
+  <section class="slide" id="slide-38" data-title="38. Problem 5: Dept. of Commerce Leading Indicators">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 38 / 48</span><span class="dossier-meta">End-of-Chapter Problem 5</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 5: U.S. Department of Commerce Leading Indicators (Oct 4, 2011)</h2>
+    <p class="standfirst">On October 4, 2011, the Department of Commerce announced the index of leading indicators rose 0.6% in August 2011.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Questions</h3>
+        <ol type="a">
+          <li>During August, the <strong>average workweek</strong> rose. Is the average workweek among the leading indicators? If so, did its increase help to raise the index?</li>
+          <li>During August, <strong>stock prices</strong> rose. Is the level of stock prices among the leading indicators? If so, did its increase help to raise the index?</li>
+        </ol>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 5)</h3>
+        <ol type="a">
+          <li><strong>Yes.</strong> Per the NBER classification in the chapter, the <em>average workweek</em> is a leading indicator (firms adjust hours before hiring/firing). Its rise in August helped push the leading index upward.</li>
+          <li><strong>Yes.</strong> <em>Stock prices</em> are also a leading indicator (reflecting forward-looking earnings expectations). Rising stock prices also contributed positively to the +0.6% gain in the index.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 39 -->
+  <section class="slide" id="slide-39" data-title="39. Problem 6: Allen Company 2012 Forecast">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 39 / 48</span><span class="dossier-meta">End-of-Chapter Problem 6</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 6: Allen Company 2012 Forecast &amp; Recession Adjustment</h2>
+    <p class="standfirst">Trend: \(C_t = 4.12 + 0.32t\) ($M/month), where \(t\) is months from July 2004 (Jan 2012 is \(t = 90\)).</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-p6">
+            <thead><tr><th>Month (2012)</th><th class="num">\(t\)</th><th class="num">Trend \(C_t\)</th><th class="num">Index</th><th class="num">Forecast ($M)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 6)</h3>
+        <ol type="a">
+          <li><strong>2012 Monthly Forecast (left table):</strong> Counting \(t=0\) at July 2004 gives \(t=90\) for Jan 2012 (\(C_{90}=32.92\)) through \(t=101\) for Dec 2012 (\(C_{101}=36.44\)), multiplied by \(\text{Index}/100\).</li>
+          <li><strong>Recession in Late 2012:</strong> <strong>Yes, revise downward.</strong> The mechanical formula omits the cyclical factor \(C\). Because a recession lowers \(C &lt; 1\), actual late-2012 sales (especially Oct–Dec) will fall below the trend-seasonal baseline.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 40 -->
+  <section class="slide" id="slide-40" data-title="40. Problem 7: Sears, Roebuck Sales (1978–1992)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 40 / 48</span><span class="dossier-meta">End-of-Chapter Problem 7</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 7: Sears, Roebuck Linear Trend &amp; Out-of-Sample Errors</h2>
+    <p class="standfirst">Fit OLS linear trend to 1978–1990 sales ($B), then compute forecast errors for 1991 ($57.2B) and 1992 ($52.3B).</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-p7">
+            <thead><tr><th>Year</th><th class="num">Sales ($B)</th><th>Year</th><th class="num">Sales ($B)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="chart-box" style="min-height:210px;height:220px;"><canvas id="chart-p7"></canvas></div>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 7)</h3>
+        <div id="p7-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 41 -->
+  <section class="slide" id="slide-41" data-title="41. Problem 8: Wharton Housing Starts Model">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 41 / 48</span><span class="dossier-meta">End-of-Chapter Problem 8</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 8: Wharton Econometric Specification for Housing Starts</h2>
+    <p class="standfirst">In the Wharton model, housing starts per household depend on five financial and macroeconomic drivers.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Five Explanatory Variables</h3>
+        <ol>
+          <li><strong>Mortgage rate</strong></li>
+          <li><strong>Consumer sentiment index</strong></li>
+          <li><strong>Capacity utilization</strong></li>
+          <li><strong>Occupancy rate</strong></li>
+          <li><strong>Deposit inflows into savings intermediaries</strong></li>
+        </ol>
+        <p style="margin-bottom:0;"><strong>Questions:</strong> (a) Why does each affect housing starts? (b) What drives these five variables, and what multiequation system could be built?</p>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 8)</h3>
+        <ol type="a">
+          <li><strong>Causal Links:</strong> (1) Higher <em>mortgage rates</em> raise monthly payments, reducing housing starts; (2) higher <em>consumer sentiment</em> signals job/income confidence to commit to major purchases; (3) high <em>capacity utilization</em> reflects booming output &amp; construction resource demand; (4) higher <em>occupancy rates</em> (low vacancies) signal tight housing supply, spurring builders; (5) larger <em>deposit inflows</em> give thrifts/banks more mortgageable funds.</li>
+          <li><strong>Multiequation System:</strong> Separate equations predict mortgage rates (from Fed policy, inflation, bond yields), sentiment (income, unemployment), capacity utilization (GDP, investment), occupancy (household formation, prior starts), and deposit inflows (saving rate, interest differentials)—feeding jointly into the housing-starts equation.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 42 -->
+  <section class="slide" id="slide-42" data-title="42. Problem 9: Firm Sales (1986–2012) Linear vs. Nonlinear">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 42 / 48</span><span class="dossier-meta">End-of-Chapter Problem 9</span></div>
+      <span class="slide-num">PROBLEMS</span>
+    </div>
+    <h2 class="slide-title">Problem 9: Firm Sales (1986–2012) — Linear vs. Exponential/Quadratic Fit</h2>
+    <p class="standfirst">Derive OLS linear trend across 27 years, inspect curvature visually, and extrapolate to 2015.</p>
+    <div class="asymmetric-col">
+      <div class="figure-card">
+        <div class="table-wrap">
+          <table id="table-p9">
+            <thead><tr><th>Year</th><th class="num">Sales</th><th>Year</th><th class="num">Sales</th><th>Year</th><th class="num">Sales</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="figure-card" style="margin-bottom:var(--space-md);">
+          <div class="chart-box" style="min-height:220px;height:230px;"><canvas id="chart-p9"></canvas></div>
+        </div>
+        <div class="solution-panel" style="margin-top:0;">
+          <h3 class="subhead" style="margin-top:0;">Worked Answer (Problem 9)</h3>
+          <div id="p9-results"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 43 -->
+  <section class="slide" id="slide-43" data-title="43. Case Study: NordBuild Aggregates Inc. (Context)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 43 / 48</span><span class="dossier-meta">Applied Case Study (CEMCO-Style) · Part 1</span></div>
+      <span class="slide-num">CASE STUDY</span>
+    </div>
+    <h2 class="slide-title">Capstone Case: NordBuild Aggregates Inc. — Forecasting &amp; Strategy</h2>
+    <p class="standfirst">Original pedagogical case modeled on CEMCO &amp; Purvere, integrating every tool in Appendix B (illustrative case figures labeled clearly).</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Company Background</h3>
+        <p><strong>NordBuild Aggregates</strong> is a mid-sized regional producer of crushed stone and ready-mix concrete. Management must submit a 2014 production, hiring, and capital-expansion plan to the Board of Directors.</p>
+        <p style="margin:0;">Last year (2013), NordBuild shipped <strong>620,000 tons</strong>. Over 2011–2013, an informal dealer survey forecast 600k, 640k, and 660k tons, while actual shipments were 590k, 615k, and 620k tons.</p>
+      </div>
+      <div class="aside-box">
+        <h3 class="subhead">Economic &amp; Industry Linkages</h3>
+        <ul>
+          <li>Like CEMCO, NordBuild&rsquo;s baseline shipments depend on regional commercial fixed investment and residential housing starts.</li>
+          <li>Like Purvere, NordBuild has two linked revenue streams: bulk aggregate sales (\(B_t\)) and delivery/hauling services (\(D_t = 4 + 0.12B_{t-1}\)).</li>
+          <li>Rival quarries promptly match any price cut, whereas they rarely match a unilateral price hike.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 44 -->
+  <section class="slide" id="slide-44" data-title="44. Case Study: Pricing Scenarios &amp; Econometric Model">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 44 / 48</span><span class="dossier-meta">Applied Case Study · Part 2</span></div>
+      <span class="slide-num">CASE STUDY</span>
+    </div>
+    <h2 class="slide-title">Case Data: Econometric Pricing Scenarios &amp; Macro Indicators</h2>
+    <p class="standfirst">Using a regional econometric model, NordBuild&rsquo;s analyst generated 2014–2015 shipment forecasts under three pricing stances.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Forecasted Shipments (000s tons)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Assumed Change in NordBuild Price</th><th class="num">2014</th><th class="num">2015</th></tr></thead>
+            <tbody>
+              <tr><td>No price change</td><td class="num">645</td><td class="num">632</td></tr>
+              <tr><td>8% price increase</td><td class="num">470</td><td class="num">458</td></tr>
+              <tr><td>8% price decrease</td><td class="num">652</td><td class="num">636</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Macro &amp; Leading-Indicator Signals</h3>
+        <ul>
+          <li><strong>Building Contracts &amp; Permits</strong>: Fell for 3 consecutive quarters.</li>
+          <li><strong>Average Construction Workweek</strong>: Declined by 1.4 hours.</li>
+          <li><strong>Initial Unemployment Claims</strong>: Rose 11% year-over-year.</li>
+          <li><strong>Long-Term Trend (2004–2013)</strong>: \(T_t = 480 + 15t\) (000s tons, \(t=0\) in 2004).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 45 -->
+  <section class="slide" id="slide-45" data-title="45. Case Study: Seasonality, Residuals &amp; Smoothing">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 45 / 48</span><span class="dossier-meta">Applied Case Study · Part 3</span></div>
+      <span class="slide-num">CASE STUDY</span>
+    </div>
+    <h2 class="slide-title">Case Data: Quarterly Seasonal Index, Residuals &amp; Smoothing</h2>
+    <p class="standfirst">Operational managers also audit quarterly seasonality, past forecast residuals, and an exponential smoothing benchmark.</p>
+    <div class="three-col">
+      <div class="figure-card">
+        <h3 class="subhead">Quarterly Seasonal Index</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Quarter</th><th class="num">Index</th></tr></thead>
+            <tbody>
+              <tr><td>Q1 (Winter)</td><td class="num">72</td></tr>
+              <tr><td>Q2 (Spring)</td><td class="num">112</td></tr>
+              <tr><td>Q3 (Summer)</td><td class="num">126</td></tr>
+              <tr><td>Q4 (Autumn)</td><td class="num">90</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Residual Audit (2009–2013)</h3>
+        <p style="font-size:0.92rem;">Actual shipments exceeded model predictions by +42k tons in 2010 and +38k tons in 2012, but fell short by &minus;45k tons in 2011 and &minus;39k tons in 2013.</p>
+        <p style="margin:0;font-size:0.92rem;"><strong>Audit Finding:</strong> State highway paving grants were unusually high in 2010 &amp; 2012 and frozen in 2011 &amp; 2013.</p>
+      </div>
+      <div class="figure-card">
+        <h3 class="subhead">Exponential Smoothing</h3>
+        <p style="font-size:0.92rem;">For 2014 inventory planning with \(u = 0.25\), NordBuild&rsquo;s 2013 forecast was \(F_{2013} = 608\text{k tons}\) and actual shipments were \(A_{2013} = 620\text{k tons}\).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 46 -->
+  <section class="slide" id="slide-46" data-title="46. Case Study Questions &amp; Answers (Q1–Q3)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 46 / 48</span><span class="dossier-meta">Applied Case Study · Q&amp;A Part A</span></div>
+      <span class="slide-num">CASE STUDY</span>
+    </div>
+    <h2 class="slide-title">Case Study Questions &amp; Worked Answers (Q1–Q3)</h2>
+    <p class="standfirst">Applying RMSE, kinked oligopoly pricing elasticity, and leading indicators to NordBuild&rsquo;s strategic plan.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Questions 1–3</h3>
+        <ol>
+          <li>Compute the <strong>RMSE</strong> of the 2011–2013 dealer survey (forecasts 600, 640, 660; actuals 590, 615, 620).</li>
+          <li>From the pricing table: (i) Does NordBuild expect stronger construction in 2015 than 2014? (ii) Why is demand elastic for an 8% hike (&minus;27.1%) yet nearly unresponsive to an 8% cut (+1.1%)?</li>
+          <li>What do building contracts, the average workweek, and unemployment claims signal for 2015?</li>
+        </ol>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answers (Q1–Q3)</h3>
+        <ol>
+          <li><strong>RMSE:</strong> Errors are \(-10, -25, -40\).
+            \[ E = \sqrt{\frac{(-10)^2 + (-25)^2 + (-40)^2}{3}} = \sqrt{\frac{2325}{3}} = \sqrt{775} = \mathbf{27.84\text{k tons}} \]</li>
+          <li><strong>Pricing &amp; Macro:</strong> (i) <strong>No</strong>—baseline falls from 645k to 632k, signaling softer 2015 construction. (ii) Kinked demand: rivals match price cuts (little gain) but ignore hikes (large customer defection).</li>
+          <li><strong>Leading Indicators:</strong> All three are <em>leading series</em> turning unfavorable (contracts &amp; workweek falling, claims rising), warning of an approaching cyclical peak/downturn.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 47 -->
+  <section class="slide" id="slide-47" data-title="47. Case Study Questions &amp; Answers (Q4–Q5)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 47 / 48</span><span class="dossier-meta">Applied Case Study · Q&amp;A Part B</span></div>
+      <span class="slide-num">CASE STUDY</span>
+    </div>
+    <h2 class="slide-title">Case Study Questions &amp; Worked Answers (Q4–Q5)</h2>
+    <p class="standfirst">Integrating seasonal allocation, residual diagnostics, and exponential smoothing into board recommendations.</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <h3 class="subhead">Questions 4–5</h3>
+        <ol start="4">
+          <li>Using the 2014 no-price-change annual forecast (645k tons \(\implies\) average 161.25k tons/quarter), compute the seasonally adjusted forecasts for <strong>Q1</strong> and <strong>Q3</strong>. Also compute the 2014 <strong>exponential smoothing forecast</strong> \(F_{2014}\) using Equation (B.15) with \(u = 0.25\).</li>
+          <li>Following Paul Samuelson&rsquo;s rule (&ldquo;Study Your Residuals&rdquo;), how should the analyst upgrade NordBuild&rsquo;s econometric model, and what should the Board decide?</li>
+        </ol>
+      </div>
+      <div class="solution-panel" style="margin-top:0;">
+        <h3 class="subhead" style="margin-top:0;">Worked Answers (Q4–Q5)</h3>
+        <ol start="4">
+          <li><strong>Seasonal Allocation:</strong>
+            Q1 = \(161.25 \times 0.72 = \mathbf{116.10\text{k tons}}\);
+            Q3 = \(161.25 \times 1.26 = \mathbf{203.18\text{k tons}}\).<br>
+            <strong>Exponential Smoothing (B.15):</strong>
+            \(F_{2014} = 0.25(620) + 0.75(608) = 155 + 456 = \mathbf{611.0\text{k tons}}\).</li>
+          <li><strong>Model Upgrade &amp; Board Decision:</strong> Add <em>state highway paving grants</em> as an explanatory variable to eliminate the systematic 2010–2013 residuals. Given weak leading indicators and flat 2015 baseline demand, the Board should defer major quarry expansion and avoid unilateral price hikes.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 48 -->
+  <section class="slide" id="slide-48" data-title="48. Complete Equation Reference Sheet (B.1–B.15)">
+    <div class="dossier-bar">
+      <div class="dossier-left"><span class="dossier-pill">Slide 48 / 48</span><span class="dossier-meta">Master Formula Index</span></div>
+      <span class="slide-num">REFERENCE</span>
+    </div>
+    <h2 class="slide-title">Complete Equation &amp; Formula Sheet (Appendix B)</h2>
+    <p class="standfirst">Every numbered equation (B.1–B.15) and key unnumbered equation from Allen, Doherty &amp; Weigelt (2012).</p>
+    <div class="two-col">
+      <div class="figure-card">
+        <ul style="font-size:0.9rem;margin-bottom:0;">
+          <li><strong>RMSE:</strong> \(E = \left[\sum_{i=1}^n (Y_i - F_i)^2 / n\right]^{0.5}\)</li>
+          <li><strong>(B.1):</strong> \(Y = T \cdot S \cdot C \cdot I\) &nbsp;(Fn. 1: \(Y = T+S+C+I\))</li>
+          <li><strong>(B.2):</strong> \(Y_t = A + Bt\)</li>
+          <li><strong>(B.3):</strong> \(b = \frac{\sum (S_t - \bar{S})(t - \bar{t})}{\sum (t - \bar{t})^2}\)</li>
+          <li><strong>(B.4):</strong> \(a = \bar{S} - b\bar{t}\)</li>
+          <li><strong>(B.5):</strong> \(S_t = -11,812 + 5.966t\)</li>
+          <li><strong>Quadratic:</strong> \(Y_t = A + B_1 t + B_2 t^2\)</li>
+          <li><strong>(B.6):</strong> \(Y_t = a b^t\)</li>
+          <li><strong>(B.7):</strong> \(\log Y_t = A + Bt\) &nbsp;(\(r = b - 1\))</li>
+        </ul>
+      </div>
+      <div class="figure-card">
+        <ul style="font-size:0.9rem;margin-bottom:0;">
+          <li><strong>(B.8):</strong> \(Y = A + B_1 t + B_2 Q_1 + B_3 Q_2 + B_4 Q_3 + e_t\)</li>
+          <li><strong>(B.9):</strong> \(Y = A + B_1 t + B_2 M_1 + \dots + B_{12} M_{11} + e_t\)</li>
+          <li><strong>Auto Output:</strong> \(A = -22,302 + 12.9D - 97.8I - 19.9R + 230P + 6.0N\)</li>
+          <li><strong>(B.10):</strong> \(E_t = 100 - 4P_t + 0.02G_t\)</li>
+          <li><strong>(B.11):</strong> \(S_t = 10 + 0.05E_{t-1}\)</li>
+          <li><strong>(B.12):</strong> \(A_t = 25 + 0.1Y_t\)</li>
+          <li><strong>(B.13):</strong> \(Y_t = \frac{1}{0.9}(135 - 4P_t + 0.02G_t + 0.05E_{t-1})\)</li>
+          <li><strong>(B.14):</strong> \(S_t = u Y(t) + (1 - u) S_{t-1}\)</li>
+          <li><strong>(B.15):</strong> \(F_t = u A(t - 1) + (1 - u) F_{t-1}\)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="slide-dock" aria-label="Slide navigator">
+  <button type="button" class="dock-btn" id="btn-prev" onclick="stepSlide(-1)" aria-label="Previous slide">&larr; Prev</button>
+  <select class="dock-select" id="slide-jump" aria-label="Jump to slide" onchange="jumpToSlide(parseInt(this.value, 10))"></select>
+  <button type="button" class="dock-btn" id="btn-next" onclick="stepSlide(1)" aria-label="Next slide">Next &rarr;</button>
+</nav>
+
+<script>
+(function initDeck() {
+  const cs = getComputedStyle(document.documentElement);
+  const C1 = cs.getPropertyValue('--data-1').trim();
+  const C2 = cs.getPropertyValue('--data-2').trim();
+  const C3 = cs.getPropertyValue('--data-3').trim();
+  const C4 = cs.getPropertyValue('--data-4').trim();
+  const CTX = cs.getPropertyValue('--data-context').trim();
+  const INK = cs.getPropertyValue('--on-surface').trim();
+  const MUTED = cs.getPropertyValue('--on-surface-variant').trim();
+  const GRID = cs.getPropertyValue('--outline-variant').trim();
+
+  function ols(xs, ys) {
+    const n = xs.length;
+    const mx = xs.reduce((a, b) => a + b, 0) / n;
+    const my = ys.reduce((a, b) => a + b, 0) / n;
+    let num = 0, den = 0;
+    for (let i = 0; i < n; i++) {
+      num += (xs[i] - mx) * (ys[i] - my);
+      den += (xs[i] - mx) * (xs[i] - mx);
+    }
+    const b = num / den;
+    const a = my - b * mx;
+    return { a, b };
+  }
+
+  function renderChart(id, cfg) {
+    const el = document.getElementById(id);
+    if (!el || typeof Chart === 'undefined') return;
+    const baseOpts = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: INK, font: { family: 'Geist Mono, monospace', size: 11 } } },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { ticks: { color: MUTED, font: { family: 'Geist Mono, monospace', size: 10 } }, grid: { color: GRID } },
+        y: { ticks: { color: MUTED, font: { family: 'Geist Mono, monospace', size: 10 } }, grid: { color: GRID } }
+      }
+    };
+    cfg.options = Object.assign({}, baseOpts, cfg.options || {});
+    new Chart(el, cfg);
+  }
+
+  // Table B.1
+  const tb1 = [
+    [`January`, 93.4, `July`, 112.4],
+    [`February`, 89.3, `August`, 113.4],
+    [`March`, 90.7, `September`, 108.3],
+    [`April`, 94.9, `October`, 103.9],
+    [`May`, 99.0, `November`, 95.8],
+    [`June`, 105.9, `December`, 93.0]
+  ];
+  const tb1Body = document.querySelector('#table-b1 tbody');
+  if (tb1Body) {
+    tb1Body.innerHTML = tb1.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1].toFixed(1)}</td><td>${r[2]}</td><td class="num">${r[3].toFixed(1)}</td></tr>`).join('');
+  }
+  const months12 = [`Jan`,`Feb`,`Mar`,`Apr`,`May`,`Jun`,`Jul`,`Aug`,`Sep`,`Oct`,`Nov`,`Dec`];
+  const sdIdx = [93.4,89.3,90.7,94.9,99.0,105.9,112.4,113.4,108.3,103.9,95.8,93.0];
+  renderChart('chart-table-b1', {
+    type: 'bar',
+    data: {
+      labels: months12,
+      datasets: [{ label: `Seasonal Index (100 = Baseline)`, data: sdIdx, backgroundColor: sdIdx.map(v => v >= 100 ? C1 : CTX) }]
+    },
+    options: { scales: { y: { min: 70, max: 120, ticks: { color: MUTED }, grid: { color: GRID } }, x: { ticks: { color: MUTED }, grid: { display: false } } } }
+  });
+
+  // Table B.2
+  const b2Rows = [
+    [`January`,12,12522,90,11270], [`February`,13,12563,80,10050], [`March`,14,12604,80,10083],
+    [`April`,15,12645,90,11380], [`May`,16,12686,110,13955], [`June`,17,12727,120,15272],
+    [`July`,18,12768,80,10214], [`August`,19,12809,110,14090], [`September`,20,12850,120,15420],
+    [`October`,21,12891,100,12891], [`November`,22,12932,100,12932], [`December`,23,12973,120,15568]
+  ];
+  const tb2Body = document.querySelector('#table-b2 tbody');
+  if (tb2Body) {
+    tb2Body.innerHTML = b2Rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2].toLocaleString()}</td><td class="num">${r[3]}</td><td class="num"><strong>${r[4].toLocaleString()}</strong></td></tr>`).join('');
+  }
+  renderChart('chart-table-b2', {
+    type: 'line',
+    data: {
+      labels: months12,
+      datasets: [
+        { label: `Trend Value`, data: b2Rows.map(r => r[2]), borderColor: CTX, borderDash: [5,4], borderWidth: 2, pointRadius: 2 },
+        { label: `Trend + Seasonal Forecast`, data: b2Rows.map(r => r[4]), borderColor: C1, borderWidth: 3, tension: 0.2 }
+      ]
+    }
+  });
+
+  // Fig B.1 (Schematic matching PDF shape: 1948-2011, 60M-160M)
+  renderChart('chart-fig-b1', {
+    type: 'line',
+    data: {
+      labels: [`1948`,`1955`,`1960`,`1965`,`1970`,`1975`,`1980`,`1985`,`1990`,`1995`,`2000`,`2005`,`2011`],
+      datasets: [{ label: `Civilian Labor Force (Millions, Schematic)`, data: [60.6,65.0,69.6,74.5,82.8,93.8,106.9,115.5,125.8,132.3,142.6,149.3,153.6], borderColor: C1, borderWidth: 3, tension: 0.2 }]
+    },
+    options: { scales: { y: { min: 55, max: 165, ticks: { color: MUTED }, grid: { color: GRID } }, x: { ticks: { color: MUTED }, grid: { color: GRID } } } }
+  });
+
+  // Fig B.2 (Schematic matching PDF shape: 1947-2011, 25M down)
+  renderChart('chart-fig-b2', {
+    type: 'line',
+    data: {
+      labels: [`1947`,`1955`,`1960`,`1965`,`1970`,`1975`,`1980`,`1985`,`1990`,`1995`,`2000`,`2005`,`2011`],
+      datasets: [{ label: `Farm Workers (Millions, Schematic)`, data: [21.5,16.0,12.5,9.5,6.8,5.6,4.8,4.1,3.5,3.2,2.9,2.6,2.3], borderColor: C4, borderWidth: 3, tension: 0.25 }]
+    },
+    options: { scales: { y: { min: 0, max: 25, ticks: { color: MUTED }, grid: { color: GRID } }, x: { ticks: { color: MUTED }, grid: { color: GRID } } } }
+  });
+
+  // Fig B.3 (ABC Corp 1997-2011 exact line -11812 + 5.966t)
+  const abcYears = Array.from({length: 15}, (_, i) => 1997 + i);
+  const abcTrend = abcYears.map(y => Number((-11812 + 5.966 * y).toFixed(2)));
+  const abcActualSchematic = [102.0,109.5,114.8,118.2,126.5,132.0,136.5,144.2,150.1,156.0,162.4,168.0,171.2,179.0,185.5];
+  renderChart('chart-fig-b3', {
+    type: 'line',
+    data: {
+      labels: abcYears,
+      datasets: [
+        { label: `Trend Line (-11,812 + 5.966t)`, data: abcTrend, borderColor: C1, borderWidth: 3, pointRadius: 0 },
+        { label: `Observed Sales (Schematic)`, data: abcActualSchematic, borderColor: C2, backgroundColor: C2, showLine: false, pointRadius: 4 }
+      ]
+    }
+  });
+
+  // Fig B.4 (Exponential exact)
+  renderChart('chart-fig-b4', {
+    type: 'line',
+    data: {
+      labels: [0,1,2,3,4],
+      datasets: [{ label: `Exponential Trend (a=1, b=1.5)`, data: [1.0,1.5,2.25,3.375,5.0625], borderColor: C1, backgroundColor: C1, borderWidth: 3, tension: 0.25, pointRadius: 5 }]
+    }
+  });
+
+  // Fig B.5 (US GDP vs Potential GDP 1980-2020 schematic matching CBO 1987$)
+  const gdpYrs = [1980,1982,1985,1988,1991,1994,1997,2000,2003,2006,2009,2010,2013,2016,2020];
+  const potGdp = [6.3,6.7,7.4,8.2,9.0,9.8,10.7,11.7,12.7,13.7,14.7,15.0,16.1,17.3,18.9];
+  const actGdp = [6.2,6.1,7.3,8.3,8.6,9.7,10.8,12.0,12.5,13.8,13.5,13.9,15.2,17.0,18.9];
+  renderChart('chart-fig-b5', {
+    type: 'line',
+    data: {
+      labels: gdpYrs,
+      datasets: [
+        { label: `Potential GDP (Schematic)`, data: potGdp, borderColor: C2, borderDash: [5,4], borderWidth: 2, pointRadius: 0 },
+        { label: `Actual / Projected GDP (Schematic)`, data: actGdp, borderColor: C1, borderWidth: 3, tension: 0.2 }
+      ]
+    }
+  });
+
+  // Fig B.6 (Four phases schematic)
+  const cycX = Array.from({length: 25}, (_, i) => i);
+  const cycY = cycX.map(i => Number((Math.sin((i - 3) * Math.PI / 6) * 2.2).toFixed(2)));
+  renderChart('chart-fig-b6', {
+    type: 'line',
+    data: {
+      labels: cycX.map(i => i === 0 ? `Trough` : i === 3 ? `Expansion` : i === 6 ? `Peak` : i === 9 ? `Recession` : i === 12 ? `Trough` : i === 18 ? `Peak` : i === 24 ? `Trough` : ``),
+      datasets: [
+        { label: `Deviation from Full-Employment GDP`, data: cycY, borderColor: C1, borderWidth: 3, tension: 0.4, pointRadius: 2 },
+        { label: `Full-Employment Baseline (0)`, data: cycX.map(() => 0), borderColor: CTX, borderDash: [4,4], borderWidth: 1.5, pointRadius: 0 }
+      ]
+    }
+  });
+
+  // Fig B.7 (ABC 2012 Extrapolation)
+  const abcY2 = [...abcYears, 2012];
+  renderChart('chart-fig-b7', {
+    type: 'line',
+    data: {
+      labels: abcY2,
+      datasets: [
+        { label: `Historical Trend (1997–2011)`, data: [...abcTrend, null], borderColor: C1, borderWidth: 3, pointRadius: 2 },
+        { label: `2012 Extrapolation ($191.6B)`, data: [...abcYears.map((_, i) => i === 14 ? abcTrend[14] : null), 191.6], borderColor: C2, borderDash: [6,4], borderWidth: 3, pointRadius: 5, backgroundColor: C2 }
+      ]
+    }
+  });
+
+  // Fig B.8 (Residuals schematic)
+  renderChart('chart-fig-b8', {
+    type: 'bar',
+    data: {
+      labels: [`1999 (Small)`,`2001`,`2003 (Large)`,`2005`,`2007 (Small)`,`2009`,`2010 (Large)`,`2011`],
+      datasets: [{ label: `Residual (Actual - Predicted)`, data: [-18,-4,21,3,-19,2,23,5], backgroundColor: [-18,-4,21,3,-19,2,23,5].map(v => v >= 0 ? C3 : C4) }]
+    }
+  });
+
+  // Fig B.9 (Exponential Smoothing exact)
+  renderChart('chart-fig-b9', {
+    type: 'line',
+    data: {
+      labels: [`Year 1`,`Year 2`,`Year 3`,`Year 4`,`Year 5`],
+      datasets: [
+        { label: `Actual Sales ($M)`, data: [2,6,6,4,8], borderColor: C1, borderWidth: 3, pointRadius: 5 },
+        { label: `Exponentially Smoothed (u=0.5)`, data: [2,4,5,4.5,6.25], borderColor: C2, borderDash: [5,4], borderWidth: 3, pointRadius: 5 }
+      ]
+    }
+  });
+
+  // Problem 1 Table
+  const p1Rows = [
+    [`January`,74.8,`July`,116.8], [`February`,79.8,`August`,117.4], [`March`,92.9,`September`,105.4],
+    [`April`,108.8,`October`,103.7], [`May`,107.5,`November`,100.3], [`June`,112.0,`December`,80.6]
+  ];
+  const p1Body = document.querySelector('#table-p1 tbody');
+  if (p1Body) p1Body.innerHTML = p1Rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1].toFixed(1)}</td><td>${r[2]}</td><td class="num">${r[3].toFixed(1)}</td></tr>`).join('');
+
+  // Problem 2 Data & Exact OLS
+  const p2Years = [1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012];
+  const p2Sales = [1.5,1.6,1.6,1.7,1.9,2.1,2.2,2.5,2.7,2.9,3.0,3.0,3.3,3.9,5.3,5.7];
+  const p2Body = document.querySelector('#table-p2 tbody');
+  if (p2Body) {
+    let html = '';
+    for (let i = 0; i < 8; i++) {
+      html += `<tr><td>${p2Years[i]}</td><td class="num">${p2Sales[i].toFixed(1)}</td><td>${p2Years[i+8]}</td><td class="num">${p2Sales[i+8].toFixed(1)}</td></tr>`;
+    }
+    p2Body.innerHTML = html;
+  }
+  const p2Lin = ols(p2Years, p2Sales);
+  const p2Log = ols(p2Years, p2Sales.map(s => Math.log(s)));
+  const p2ExpBase = Math.exp(p2Log.b);
+  const p2Lin2020 = p2Lin.a + p2Lin.b * 2020;
+  const p2Lin2025 = p2Lin.a + p2Lin.b * 2025;
+  const p2Exp2020 = Math.exp(p2Log.a + p2Log.b * 2020);
+  const p2Exp2025 = Math.exp(p2Log.a + p2Log.b * 2025);
+  const p2Res = document.getElementById('p2-results');
+  if (p2Res) {
+    p2Res.innerHTML = `
+      <ol type="a" style="margin-bottom:0;">
+        <li><strong>Linear Trend:</strong> \\(S_t = ${p2Lin.a.toFixed(2)} + ${p2Lin.b.toFixed(4)}t\\) (or with \\(t'=1\\) in 1997: \\(S_{t'} = ${(p2Lin.a + p2Lin.b*1996).toFixed(3)} + ${p2Lin.b.toFixed(4)}t'\\)).</li>
+        <li><strong>Exponential Trend:</strong> \\(\\ln S_t = ${p2Log.a.toFixed(3)} + ${p2Log.b.toFixed(4)}t\\) \\(\\implies b = ${p2ExpBase.toFixed(4)}\\) (~${((p2ExpBase-1)*100).toFixed(2)}% annual growth; indexed to \\(t'=t-1997\\): \\(S_t = ${Math.exp(p2Log.a + p2Log.b*1997).toFixed(3)} \\cdot (${p2ExpBase.toFixed(4)})^{t'}\\)).</li>
+        <li><strong>2020 (Actual = $9.994B):</strong> Linear = $${p2Lin2020.toFixed(3)}B (err ${(9.994 - p2Lin2020).toFixed(3)}B); Exponential = $${p2Exp2020.toFixed(3)}B (err ${(9.994 - p2Exp2020).toFixed(3)}B). <strong>${Math.abs(9.994 - p2Exp2020) < Math.abs(9.994 - p2Lin2020) ? 'Exponential' : 'Linear'} is much more accurate!</strong></li>
+        <li><strong>2025 (Actual = $9.508B):</strong> Linear = $${p2Lin2025.toFixed(3)}B (err ${(9.508 - p2Lin2025).toFixed(3)}B); Exponential = $${p2Exp2025.toFixed(3)}B (err ${(9.508 - p2Exp2025).toFixed(3)}B). <strong>${Math.abs(9.508 - p2Lin2025) < Math.abs(9.508 - p2Exp2025) ? 'Linear' : 'Exponential'} is more accurate</strong> because exponential growth overshoots once growth cools.</li>
+      </ol>`;
+  }
+  renderChart('chart-p2', {
+    type: 'line',
+    data: {
+      labels: p2Years,
+      datasets: [
+        { label: `Actual ($B)`, data: p2Sales, borderColor: INK, backgroundColor: INK, showLine: false, pointRadius: 4 },
+        { label: `Linear Fit`, data: p2Years.map(y => Number((p2Lin.a + p2Lin.b*y).toFixed(2))), borderColor: CTX, borderDash: [4,4], borderWidth: 2, pointRadius: 0 },
+        { label: `Exponential Fit`, data: p2Years.map(y => Number(Math.exp(p2Log.a + p2Log.b*y).toFixed(2))), borderColor: C1, borderWidth: 3, pointRadius: 0 }
+      ]
+    }
+  });
+
+  // Problem 3 Table
+  const p3Data = [
+    [`January`,97,2.5],[`February`,96,2.4],[`March`,97,2.7],[`April`,98,2.9],
+    [`May`,99,3.0],[`June`,100,3.1],[`July`,101,3.2],[`August`,103,3.1],
+    [`September`,103,3.2],[`October`,103,3.1],[`November`,102,3.0],[`December`,101,2.9]
+  ];
+  const p3Body = document.querySelector('#table-p3 tbody');
+  if (p3Body) {
+    p3Body.innerHTML = p3Data.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2].toFixed(1)}</td><td class="num"><strong>${(r[2] / (r[1]/100)).toFixed(3)}</strong></td></tr>`).join('');
+  }
+
+  // Problem 4 Table
+  const p4Idx = [103,80,75,103,101,104,120,139,121,101,75,78];
+  const p4Body = document.querySelector('#table-p4 tbody');
+  if (p4Body) {
+    p4Body.innerHTML = months12.map((m, i) => {
+      const t = 12 + i;
+      const tr = 21.3 + 1.3 * t;
+      const fc = tr * p4Idx[i] / 100;
+      return `<tr><td>${m}</td><td class="num">${t}</td><td class="num">${tr.toFixed(1)}</td><td class="num">${p4Idx[i]}</td><td class="num"><strong>${fc.toFixed(2)}</strong></td></tr>`;
+    }).join('');
+  }
+
+  // Problem 6 Table
+  const p6Idx = [81,98,102,76,137,122,104,101,79,101,74,125];
+  const p6Body = document.querySelector('#table-p6 tbody');
+  if (p6Body) {
+    p6Body.innerHTML = months12.map((m, i) => {
+      const t = 90 + i;
+      const tr = 4.12 + 0.32 * t;
+      const fc = tr * p6Idx[i] / 100;
+      return `<tr><td>${m}</td><td class="num">${t}</td><td class="num">${tr.toFixed(2)}</td><td class="num">${p6Idx[i]}</td><td class="num"><strong>${fc.toFixed(2)}</strong></td></tr>`;
+    }).join('');
+  }
+
+  // Problem 7 Sears
+  const p7Years = [1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990];
+  const p7Sales = [22.9,24.5,25.2,27.4,30.0,35.9,38.8,40.7,42.3,45.9,50.3,53.8,56.0];
+  const p7Body = document.querySelector('#table-p7 tbody');
+  if (p7Body) {
+    let html = '';
+    for (let i = 0; i < 7; i++) {
+      const y2 = p7Years[i+7] ? p7Years[i+7] : '';
+      const s2 = p7Sales[i+7] !== undefined ? p7Sales[i+7].toFixed(1) : '';
+      html += `<tr><td>${p7Years[i]}</td><td class="num">${p7Sales[i].toFixed(1)}</td><td>${y2}</td><td class="num">${s2}</td></tr>`;
+    }
+    p7Body.innerHTML = html;
+  }
+  const p7Lin = ols(p7Years, p7Sales);
+  const p7F91 = p7Lin.a + p7Lin.b * 1991;
+  const p7F92 = p7Lin.a + p7Lin.b * 1992;
+  const p7Res = document.getElementById('p7-results');
+  if (p7Res) {
+    p7Res.innerHTML = `
+      <ol type="a" style="margin-bottom:0;">
+        <li><strong>OLS Linear Trend (1978–1990):</strong> \\(S_t = ${p7Lin.a.toFixed(2)} + ${p7Lin.b.toFixed(3)}t\\) (or with \\(t'=1\\) in 1978: \\(S_{t'} = ${(p7Lin.a + p7Lin.b*1977).toFixed(3)} + ${p7Lin.b.toFixed(3)}t'\\)).</li>
+        <li><strong>1991 Forecast Error:</strong> Forecast = $${p7F91.toFixed(2)}B; Actual = $57.2B. Error \\((Y - F) = ${(57.2 - p7F91).toFixed(2)}\\)B (over-forecasted by $${Math.abs(57.2 - p7F91).toFixed(2)}B).</li>
+        <li><strong>1992 Forecast Error:</strong> Forecast = $${p7F92.toFixed(2)}B; Actual = $52.3B. Error \\((Y - F) = ${(52.3 - p7F92).toFixed(2)}\\)B (over-forecasted by $${Math.abs(52.3 - p7F92).toFixed(2)}B).</li>
+      </ol>`;
+  }
+  renderChart('chart-p7', {
+    type: 'line',
+    data: {
+      labels: [...p7Years, 1991, 1992],
+      datasets: [
+        { label: `Actual Sears Sales ($B)`, data: [...p7Sales, 57.2, 52.3], borderColor: C2, backgroundColor: C2, showLine: false, pointRadius: 4 },
+        { label: `1978–1990 OLS Trend`, data: [...p7Years, 1991, 1992].map(y => Number((p7Lin.a + p7Lin.b*y).toFixed(2))), borderColor: C1, borderWidth: 3, pointRadius: 0 }
+      ]
+    }
+  });
+
+  // Problem 9
+  const p9Years = Array.from({length: 27}, (_, i) => 1986 + i);
+  const p9Sales = [2.2,2.6,3.0,3.5,3.3,3.5,4.1,4.3,4.2,4.5,4.2,4.5,4.8,4.9,4.9,6.2,7.2,7.7,8.4,8.4,8.8,9.6,10.5,11.9,13.9,14.1,15.7];
+  const p9Body = document.querySelector('#table-p9 tbody');
+  if (p9Body) {
+    let html = '';
+    for (let i = 0; i < 9; i++) {
+      html += `<tr><td>${p9Years[i]}</td><td class="num">${p9Sales[i].toFixed(1)}</td><td>${p9Years[i+9]}</td><td class="num">${p9Sales[i+9].toFixed(1)}</td><td>${p9Years[i+18]}</td><td class="num">${p9Sales[i+18].toFixed(1)}</td></tr>`;
+    }
+    p9Body.innerHTML = html;
+  }
+  const p9Lin = ols(p9Years, p9Sales);
+  const p9F2015 = p9Lin.a + p9Lin.b * 2015;
+  const p9Res = document.getElementById('p9-results');
+  if (p9Res) {
+    p9Res.innerHTML = `
+      <ol type="a" style="margin-bottom:0;font-size:0.9rem;">
+        <li><strong>OLS Linear Trend:</strong> \\(S_t = ${p9Lin.a.toFixed(2)} + ${p9Lin.b.toFixed(4)}t\\) (indexed \\(t'=1\\) in 1986: \\(S_{t'} = ${(p9Lin.a + p9Lin.b*1985).toFixed(3)} + ${p9Lin.b.toFixed(4)}t'\\)).</li>
+        <li><strong>Plot (above):</strong> Actual sales bend noticeably upward after 2000.</li>
+        <li><strong>Visual Inspection:</strong> <strong>Yes</strong>—both an exponential and a quadratic curve would fit much better than a straight line, which over-predicts the mid-1990s and under-predicts 2010–2012.</li>
+        <li><strong>2015 Linear Forecast:</strong> \\(S_{2015} =\\) <strong>$${p9F2015.toFixed(2)} billion</strong>.</li>
+      </ol>`;
+  }
+  renderChart('chart-p9', {
+    type: 'line',
+    data: {
+      labels: p9Years,
+      datasets: [
+        { label: `Actual Sales ($B)`, data: p9Sales, borderColor: C2, backgroundColor: C2, showLine: false, pointRadius: 3.5 },
+        { label: `OLS Linear Trend`, data: p9Years.map(y => Number((p9Lin.a + p9Lin.b*y).toFixed(2))), borderColor: C1, borderWidth: 2.5, pointRadius: 0 }
+      ]
+    }
+  });
+
+  // Slide Jump Menu
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const jumpSel = document.getElementById('slide-jump');
+  if (jumpSel) {
+    jumpSel.innerHTML = slides.map((s, idx) => `<option value="${idx}">${s.dataset.title || ('Slide ' + (idx+1))}</option>`).join('');
+  }
+
+  // KaTeX auto-render using \( ... \) and \[ ... \] ONLY (never $ currency!)
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+
+  window._slides = slides;
+  window._currentSlideIdx = 0;
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const idx = slides.indexOf(en.target);
+          if (idx >= 0) {
+            window._currentSlideIdx = idx;
+            const sel = document.getElementById('slide-jump');
+            if (sel) sel.value = String(idx);
+          }
+        }
+      });
+    }, { threshold: 0.4 });
+    slides.forEach(s => obs.observe(s));
+  }
+})();
+
+function jumpToSlide(idx) {
+  const slides = window._slides || [];
+  if (idx < 0 || idx >= slides.length) return;
+  window._currentSlideIdx = idx;
+  slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const sel = document.getElementById('slide-jump');
+  if (sel) sel.value = String(idx);
+}
+
+function stepSlide(delta) {
+  const slides = window._slides || [];
+  const next = Math.max(0, Math.min(slides.length - 1, (window._currentSlideIdx || 0) + delta));
+  jumpToSlide(next);
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+  if (e.key === 'ArrowRight') stepSlide(1);
+  if (e.key === 'ArrowLeft') stepSlide(-1);
+});
+
+function toggleAllAnswers() {
+  const panels = document.querySelectorAll('.solution-panel');
+  const btn = document.getElementById('toggle-all-answers');
+  if (!btn) return;
+  const hiding = btn.dataset.hidden !== 'true';
+  panels.forEach(p => p.classList.toggle('hidden-ans', hiding));
+  btn.dataset.hidden = hiding ? 'true' : 'false';
+  btn.textContent = hiding ? 'Show All Worked Answers' : 'Hide Worked Answers (Self-Test)';
+}
+
+function calcRMSE() {
+  const y1 = parseFloat(document.getElementById('rmse-y1')?.value || '0');
+  const f1 = parseFloat(document.getElementById('rmse-f1')?.value || '0');
+  const y2 = parseFloat(document.getElementById('rmse-y2')?.value || '0');
+  const f2 = parseFloat(document.getElementById('rmse-f2')?.value || '0');
+  const y3 = parseFloat(document.getElementById('rmse-y3')?.value || '0');
+  const f3 = parseFloat(document.getElementById('rmse-f3')?.value || '0');
+  const rmse = Math.sqrt(((y1-f1)**2 + (y2-f2)**2 + (y3-f3)**2) / 3);
+  const out = document.getElementById('rmse-out');
+  if (out) out.textContent = `$${rmse.toFixed(2)}M`;
+}
+
+function calcPurvere() {
+  const P = parseFloat(document.getElementById('purv-p')?.value || '0');
+  const E1 = parseFloat(document.getElementById('purv-e1')?.value || '0');
+  const G = parseFloat(document.getElementById('purv-g')?.value || '0');
+  const Et = 100 - 4 * P + 0.02 * G;
+  const St = 10 + 0.05 * E1;
+  const Yt = (1 / 0.9) * (135 - 4 * P + 0.02 * G + 0.05 * E1);
+  const At = 25 + 0.1 * Yt;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = `$${v.toFixed(1)}M`; };
+  set('purv-et', Et); set('purv-st', St); set('purv-at', At); set('purv-yt', Yt);
+}
+
+function calcExpForecast() {
+  const u = Math.max(0.05, Math.min(0.95, parseFloat(document.getElementById('exp-u')?.value || '0.2')));
+  const F1 = 2;
+  const F2 = u * 2 + (1 - u) * F1;
+  const F3 = u * 6 + (1 - u) * F2;
+  const F4 = u * 6 + (1 - u) * F3;
+  const F5 = u * 4 + (1 - u) * F4;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v.toFixed(2); };
+  set('exp-f2', F2); set('exp-f3', F3); set('exp-f4', F4); set('exp-f5', F5);
+}
+</script>
+<style>
+.slide{border-radius:18px;border-top:6px solid #2f7d4a}
+.si{margin:0 0 18px;padding:14px 18px;background:#e8f4e4;border-left:5px solid #2f7d4a;border-radius:10px;font-size:1.02rem;line-height:1.8;color:#17351f}
+.si button,#bar button,#bar select,#lab button{font:600 14px system-ui;padding:9px 13px;border-radius:9px;border:1px solid #2f7d4a;background:#fff;color:#1d5a32;cursor:pointer}
+.si button{margin-left:8px}
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:900;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;background:#173d27;padding:8px;border-radius:14px}
+#bar select{max-width:210px}
+body{padding-bottom:90px}
+body.pm .slide{display:none!important}body.pm .slide.on{display:block!important;min-height:80vh}
+body.nosi .si{display:none}
+#lab{position:fixed;inset:0;z-index:1000;background:#f4f8f0;overflow:auto;padding:16px;display:none;color:#17241a}
+#lab .w{max-width:900px;margin:auto}
+#lab .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#lab button.sel{background:#2f7d4a;color:#fff}
+#lab svg{width:100%;background:#fff;border-radius:12px;font:12px system-ui}
+#lab label{display:block;margin:10px 0;font-weight:600}#lab input{width:100%;accent-color:#2f7d4a}
+#say{background:#fff3c9;padding:14px;border-radius:10px;line-height:1.8}
+</style>
+<div id="bar"><button onclick="go(-1)">◀</button><select id="jump" onchange="show(+this.value)"></select><button onclick="go(1)">▶</button><button onclick="pm()">🖥 Present</button><button onclick="openLab(0)">📈 Graph Lab</button><button onclick="document.body.classList.toggle('nosi')">සිංහල on/off</button></div>
+<div id="lab"><div class="w"><button onclick="lab.style.display='none'">✕ Slides වලට ආපසු</button><h2>Graph Lab: අගයන් වෙනස් කරලා බලන්න</h2><p>තිත් ඉර = මුල් තත්ත්වය, කොළ ඉර = ඔබ වෙනස් කළ පසු.</p><div class="tabs" id="tabs"></div><svg id="g" viewBox="0 0 600 340"></svg><div id="ctl"></div><p id="eq"></p><div id="say"></div></div></div>
+<script>
+const R=(a,b,n=60)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+const dir=(v,o,up,dn)=>v>o?up:v<o?dn:'Slider එක එහා මෙහා කරන්න.';
+const sales=[2,6,6,4,8];
+const L=[
+{n:'Linear trend',x:'වසර t',y:'වී අස්වැන්න Y',X:[0,10],Y:[-20,100],s:[['A (පටන් ගන්නා අගය)',0,60,30,1],['B (slope)',-4,6,2,.5]],f:(t,[A,B])=>A+B*t,e:([A,B])=>`Y = ${A} + (${B})t`,
+ m:([A,B])=>dir(A,30,'A වැඩි වුණා: මුළු රේඛාවම <b>ඉහළට shift</b> වෙයි. Slope වෙනස් නැහැ.','A අඩු වුණා: රේඛාව <b>පහළට shift</b> වෙයි.')+'<br>'+(B<0?'B සෘණයි: <b>downward trend</b> (farm workers අඩුවීම වගේ).':B>0?'B ධනයි: <b>upward trend</b>. B වැඩි වන තරමට රේඛාව කෙළින් වෙයි (rotate).':'B = 0: <b>trend එකක් නැහැ</b>.')},
+{n:'Quadratic',x:'t',y:'Y',X:[0,10],Y:[-40,140],s:[['B₂ (වක්‍රය)',-1,1,0,.1]],f:(t,[c])=>30+4*t+c*t*t,e:([c])=>`Y = 30 + 4t + (${c})t²`,m:([c])=>dir(c,0,'B₂ > 0: curve එක <b>ඉහළට නැමෙයි</b>, වර්ධනය වේගවත් වෙයි.','B₂ < 0: curve එක <b>පහළට නැමෙයි</b>, peak වෙලා බසී.')},
+{n:'Exponential',x:'t',y:'Y',X:[0,4],Y:[0,17],s:[['b (වර්ධන ගුණකය)',.5,2,1.5,.1]],f:(t,[b])=>b**t,e:([b])=>`Y = ${b}ᵗ , r = b − 1 = ${Math.round((b-1)*100)}%`,m:([b])=>b>1?'b > 1: සෑම කාලයකම <b>එකම ප්‍රතිශතයකින්</b> වැඩිවෙයි, නිසා වැඩිවන ප්‍රමාණය ලොකු වෙයි.':b<1?'b < 1: එකම ප්‍රතිශතයකින් <b>අඩුවෙයි</b>.':'b = 1: වෙනසක් නැහැ.'},
+{n:'Season + Cycle',x:'මාසය',y:'විකුණුම් Y',X:[1,36],Y:[0,200],s:[['Seasonal බලපෑම %',0,50,20,5],['Cycle බලපෑම %',0,30,0,5]],f:(t,[s,c])=>(70+t)*(1+s/100*Math.sin(t*Math.PI/6))*(1+c/100*Math.sin(t*Math.PI/18)),e:()=>'Y = T · S · C · I',m:()=>'Seasonal වැඩි කළාම සෑම වසරකම එකම රටාවට <b>රළ</b> ලොකු වෙයි (කන්න වගේ). Cycle වැඩි කළාම වසර කිහිපයක <b>දිග රළක්</b> (boom / recession) පෙනෙයි. I (හදිසි ගංවතුර වගේ) පුරෝකථනය කරන්න බැහැ.'},
+{n:'Demand shift',x:'ඉල්ලුම E',y:'මිල P',X:[0,260],Y:[0,25],inv:1,dom:[0,25],s:[['GDP G ($B)',4000,8000,6250,250],['මිල P',5,20,10,1]],f:(p,[G])=>100-4*p+.02*G,pt:([G,P])=>[100-4*P+.02*G,P],e:([G,P])=>`E = 100 − 4(${P}) + 0.02(${G}) = ${Math.round(100-4*P+.02*G)}`,m:([G,P])=>dir(G,6250,'GDP වැඩිවුණා: demand curve එක <b>දකුණට shift</b> වෙයි.','GDP අඩුවුණා: curve එක <b>වමට shift</b> වෙයි.')+'<br><b>මිල</b> වෙනස් කළාම curve එක හෙලවෙන්නේ නැහැ; රතු තිත <b>curve එක දිගේ</b> යනවා පමණයි.'},
+{n:'Kinked demand',x:'Shipments (000 tons)',y:'මිල වෙනස %',X:[250,500],Y:[-12,12],inv:1,dom:[-10,10],s:[['CEMCO මිල වෙනස %',-10,10,0,1]],f:p=>p>0?468-16.2*p:468-.5*p,pt:([p])=>[p>0?468-16.2*p:468-.5*p,p],e:([p])=>`ඉල්ලුම ≈ ${Math.round(p>0?468-16.2*p:468-.5*p)}k (10% දත්ත අතර ඇස්තමේන්තු)`,m:([p])=>p>0?'මිල වැඩි කළොත් තරඟකරුවෝ <b>අනුගමනය නොකරයි</b>: ඉල්ලුම වේගයෙන් බසී (<b>elastic</b>).':p<0?'මිල අඩු කළොත් තරඟකරුවෝත් <b>අඩු කරයි</b>: ඉල්ලුම වැඩිවන්නේ සුළුවෙන් (<b>inelastic</b>).':'P = 0 ලක්ෂ්‍යයේ curve එක <b>නැමී (kink)</b> ඇත.'},
+{n:'Smoothing u',x:'වසර',y:'$M',X:[1,5],Y:[0,9],pts:1,s:[['u',0,1,.5,.05]],f:(t,[u])=>{let S=2;for(let i=1;i<t;i++)S=u*sales[i]+(1-u)*S;return S},e:([u])=>`Sₜ = ${u}·Y(t) + ${(1-u).toFixed(2)}·Sₜ₋₁`,m:([u])=>'රතු තිත් = සැබෑ විකුණුම්. '+(u>.5?'u <b>ලොකුයි</b>: අලුත් දත්තයට ඉක්මනින් ප්‍රතිචාර දක්වයි.':'u <b>කුඩායි හෝ මධ්‍යමයි</b>: පරණ දත්තවලට බර දී රේඛාව <b>සිනිඳු</b> කරයි.')}
+];
+let c=0,v=[];
+function openLab(i){lab.style.display='block';c=i;v=L[i].s.map(s=>s[3]);tabs.innerHTML=L.map((l,j)=>`<button class="${j==i?'sel':''}" onclick="openLab(${j})">${l.n}</button>`).join('');ctl.innerHTML=L[i].s.map((s,j)=>`<label>${s[0]}: <b id="o${j}">${s[3]}</b><input type="range" min="${s[1]}" max="${s[2]}" step="${s[4]}" value="${s[3]}" oninput="v[${j}]=+this.value;o${j}.textContent=this.value;draw()"></label>`).join('');draw()}
+function draw(){const l=L[c],X=x=>60+(x-l.X[0])/(l.X[1]-l.X[0])*520,Y=y=>290-(y-l.Y[0])/(l.Y[1]-l.Y[0])*270;
+const line=p=>{const d=l.dom||l.X;return R(d[0],d[1],l.pts?d[1]-d[0]:120).map(a=>{const b=l.f(a,p);return l.inv?X(b)+','+Y(a):X(a)+','+Y(b)}).join(' ')};
+let h=R(0,1,5).map(k=>{const y=l.Y[0]+k*(l.Y[1]-l.Y[0]),x=l.X[0]+k*(l.X[1]-l.X[0]);return `<path d="M60 ${Y(y)}H580" stroke="#dde5d8"/><text x="52" y="${Y(y)+4}" text-anchor="end">${+y.toFixed(1)}</text><text x="${X(x)}" y="308" text-anchor="middle">${+x.toFixed(1)}</text>`}).join('');
+h+=`<polyline fill="none" stroke="#888" stroke-width="2" stroke-dasharray="6 5" points="${line(l.s.map(s=>s[3]))}"/><polyline fill="none" stroke="#2f7d4a" stroke-width="4" points="${line(v)}"/><text x="320" y="332" text-anchor="middle">${l.x}</text><text x="10" y="14">${l.y}</text>`;
+if(l.pt){const[a,b]=l.pt(v);h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="7" fill="#c0392b"/>`}
+if(l.pts)h+=sales.map((s,i)=>`<circle cx="${X(i+1)}" cy="${Y(s)}" r="6" fill="#c0392b"/>`).join('');
+g.innerHTML=h;eq.textContent=l.e(v);say.innerHTML=l.m(v)}
+lab.addEventListener('keydown',e=>e.stopPropagation());
+const N={1:'මේ පාඩම: අනාගත විකුණුම්, අස්වැන්න, මිල වගේ දේ <b>දත්ත භාවිතයෙන් කලින් අනුමාන කිරීම</b>.',2:'ගොවියෙක් බීජ, පොහොර ගන්න කලින් ඊළඟ කන්නයේ ඉල්ලුම දැනගන්න ඕන. කෙටි කාලීන = නිෂ්පාදනය; දිගු කාලීන = ආයෝජනය.',3:'<b>Survey</b>: මිනිසුන්ගෙන් කරන්න හිතන දේ අහනවා. උදා: “මේ කන්නේ කීයක් වී වවනවද?”',4:'<b>RMSE</b> = පුරෝකථනය සාමාන්‍යයෙන් කොච්චර වැරදුණාද. <b>අඩු නම් හොඳයි</b>. වැරැද්ද → වර්ග → සාමාන්‍යය → වර්ගමූලය.',5:'විකුණුම් = <b>Trend × Seasonal × Cyclical × Irregular</b>.',6:'<b>Trend</b> = දිගු කාලයක් පුරා යන ප්‍රධාන දිශාව.',7:'කෘෂිකර්මයේ යන්ත්‍ර ආවම ගොවි සේවක සංඛ්‍යාව අඩුවුණා: <b>downward trend</b>.',8:'S = කන්න/උත්සව; C = ආර්ථික උස්පහත්; I = ගංවතුර, වැඩවර්ජන වගේ හදිසි දේ.',9:'<b>Least squares</b>: තිත්වලට ආසන්නතම සරල රේඛාව. b = වසරකට වෙනස; a = ආරම්භක අගය.',10:'ABC සමාගමේ විකුණුම් වසරකට සාමාන්‍යයෙන් $5.966B වැඩිවෙයි.',11:'දත්ත වක්‍ර නම් <b>t²</b> එකතු කරනවා.',12:'වසරකට එකම <b>ප්‍රතිශතයකින්</b> වැඩිවෙනවා නම් exponential; log ගත්තම සරල රේඛාවක්.',13:'1.5 න් ගුණවෙමින් යනවා: 1, 1.5, 2.25…',14:'<b>Seasonal index</b> 100 = සාමාන්‍යය; 105.9 = 5.9% වැඩි; 93 = 7% අඩු.',15:'Forecast = trend අගය × index ÷ 100.',16:'<b>Dummy</b> = 0 හෝ 1. “මේක Q1 ද?” ඔව් නම් 1.',17:'මාස 12ට dummy 11යි; December සසඳන පදනම.',18:'රෝහලක රුධිර පරීක්ෂණ ඉල්ලුම මාස අනුව අනුමාන කිරීම.',19:'සැබෑ GDP සමහර වෙලාවට හැකියාවට වඩා පහළ යයි: <b>recession</b>.',20:'<b>Trough → Expansion → Peak → Recession</b> ආයෙත් ආයෙත්.',21:'<b>Extrapolation</b>: පරණ trend රේඛාව ඉදිරියට දිගු කිරීම.',22:'Trend × seasonal index = මාසික පුරෝකථනය.',23:'<b>Leading</b> = කලින් වෙනස් වෙයි (වැසි වලාකුළු වගේ); <b>Coincident</b> = එකවර; <b>Lagging</b> = පසුව.',24:'විචල්‍ය කිහිපයක් එක සමීකරණයකට. + ලකුණ: වැඩි කරයි; − ලකුණ: අඩු කරයි.',25:'මිල වෙනස් කළාම ඉල්ලුමට වෙන දේ: kinked demand.',26:'සමීකරණ ගොඩක් එකිනෙක සම්බන්ධ වූ model එකක්.',27:'උපකරණ විකුණුම් → පසු වසරේ service → accessories.',28:'සමීකරණ තුන එකට ආදේශ කර මුළු ආදායම සොයනවා.',29:'<b>Residual</b> = සැබෑ − අනුමාන. රටාවක් පේනවා නම් model එකේ යමක් අඩුයි.',30:'මුළු පාඩමේ සාරාංශය.',31:'<b>Exponential smoothing</b>: අලුත් දත්තවලට වැඩි බරක්, පරණ ඒවාට අඩු බරක්.',32:'අලුත් smoothed අගය = u×අලුත් දත්තය + (1−u)×පරණ අගය.',33:'ඊළඟ forecast = u×පසුගිය සැබෑ + (1−u)×පසුගිය forecast.'};
+const lk={6:0,7:0,9:0,10:0,21:0,11:1,12:2,13:2,5:3,8:3,14:3,20:3,27:4,28:4,25:5,31:6,32:6,33:6};
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+S.forEach((s,i)=>{const k=i+1,t=N[k]||(k<43?'<b>අභ්‍යාසය:</b> මුලින් තනියම උත්තර හිතන්න, පසුව worked answer එක බලන්න.':k<48?'<b>Case study:</b> ඉගෙනගත් ක්‍රම සියල්ල එක ව්‍යාපාරයකට යොදා බලමු.':'සියලු සමීකරණ එක තැනක.');const d=document.createElement('div');d.className='si';d.innerHTML='🌾 '+t+(k in lk?` <button onclick="openLab(${lk[k]})">📈 Graph එකෙන් බලන්න</button>`:'');(s.querySelector('.standfirst')||s.firstElementChild).after(d);jump.add(new Option(s.dataset.title||k,i))});
+function show(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j==cur));jump.value=cur;if(!document.body.classList.contains('pm'))S[cur].scrollIntoView();else scrollTo(0,0);dispatchEvent(new Event('resize'))}
+function go(n){show(cur+n)}
+function pm(){document.body.classList.toggle('pm');show(cur)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!document.body.classList.contains('pm')){cur=S.indexOf(e.target);jump.value=cur}}),{rootMargin:'-45% 0px -45% 0px'});S.forEach(x=>io.observe(x));
+addEventListener('keydown',e=>{if(document.body.classList.contains('pm')&&!/INPUT|SELECT/.test(e.target.tagName)&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();e.stopImmediatePropagation();go(e.key=='ArrowRight'?1:-1)}},true);
+</script>
+</body>
+</html>

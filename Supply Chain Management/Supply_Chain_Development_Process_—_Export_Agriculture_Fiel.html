@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Supply Chain Development Process — Export Agriculture Field Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d6a4f;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      font-weight: 500;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Canopy cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card-deep {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight p,
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight .mono-label {
+      color: var(--on-primary-container);
+    }
+
+    /* Canopy Almanac Cycle Strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: 0;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags and badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-leaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-loam {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section structure */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--border-soft);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Interactive Stage Cycle & Schematics */
+    .svg-frame {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cycle-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .cycle-node:hover rect,
+    .cycle-node:focus-visible rect {
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+    }
+    .cycle-node.is-active rect {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .cycle-node.is-active text {
+      fill: var(--on-primary);
+    }
+
+    /* Chain Flow Nodes (Stage 1) */
+    .chain-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .chain-node rect {
+      fill: var(--surface-container-high);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .chain-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+    }
+    .chain-node.is-highlighted rect {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .chain-node.is-highlighted text {
+      fill: var(--on-primary);
+    }
+    .chain-node.is-support rect {
+      fill: var(--tertiary-container);
+      stroke: var(--tertiary);
+    }
+    .chain-node.is-support text {
+      fill: var(--on-tertiary-container);
+    }
+
+    /* Question pill list */
+    .q-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .q-pill {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-pill:hover {
+      background: var(--surface-container);
+    }
+    .q-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .q-pill .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    /* Segmented Tabs inside Modules */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Range sliders & inputs */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2.25rem;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Diagnostic Bars */
+    .meter-track {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.is-warn {
+      background: var(--tertiary);
+    }
+    .meter-fill.is-alert {
+      background: var(--data-3);
+    }
+
+    /* SWOT Matrix */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .swot-cell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .swot-cell.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Clean lists */
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .clean-list li {
+      color: var(--on-surface);
+    }
+
+    /* Tables (Canopy style: --surface-container-low header, Geist Mono uppercase, horizontal dividers only) */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.canopy-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+    table.canopy-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--border-soft);
+      font-weight: 600;
+    }
+    table.canopy-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.canopy-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Key figures */
+    .key-fig {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    /* Upgrading cards */
+    .upgrade-card {
+      text-align: left;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .upgrade-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .upgrade-card.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .upgrade-card.is-selected h3,
+    .upgrade-card.is-selected p,
+    .upgrade-card.is-selected .mono-label {
+      color: var(--on-primary);
+    }
+
+    /* Indicator checkbox chips */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--border-soft);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-chip.is-checked {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Inline status message */
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      min-height: 1.25rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer.source-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 780px) {
+      .split-layout,
+      .split-equal,
+      .swot-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .season-strip {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER & OVERVIEW -->
+    <header>
+      <span class="kicker">PMT 384-2 · Export Agriculture Supply Chain Management</span>
+      <h1>Supply Chain Development: From Initial Map to Continuous Upgrading</h1>
+      <p class="lede">
+        Developing an agricultural supply chain requires systematically examining how the chain operates, how stakeholders interact, where inefficiencies occur, and how value is shared—moving through four interconnected stages anchored by continuous monitoring.
+      </p>
+
+      <!-- Canopy Almanac Cycle Strip -->
+      <nav class="season-strip" aria-label="Supply Chain Development Stages">
+        <span class="mono-label">Development Cycle</span>
+        <div class="season-cells">
+          <button type="button" class="season-cell is-prep" onclick="jumpToSection('stage-1')">S1 · Map</button>
+          <button type="button" class="season-cell is-prep" onclick="jumpToSection('stage-2')">S2 · Analyse</button>
+          <button type="button" class="season-cell is-prep" onclick="jumpToSection('stage-3')">S3 · Refine</button>
+          <button type="button" class="season-cell is-peak" onclick="jumpToSection('stage-4')">S4 · Upgrade</button>
+          <button type="button" class="season-cell is-peak" onclick="jumpToSection('monitoring')">M&amp;E · Monitor</button>
+          <button type="button" class="season-cell" onclick="jumpToSection('sri-lanka-studio')">Team Studio</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO INTERACTIVE CYCLE DIAGRAM -->
+    <section aria-labelledby="cycle-heading" class="split-layout reveal-item">
+      <div class="svg-frame">
+        <span class="mono-label" style="display:block; margin-bottom: var(--space-sm);">Interactive Cycle · Select a Stage</span>
+        <svg viewBox="0 0 460 360" role="img" aria-label="Four interconnected stages of the supply chain development process">
+          <defs>
+            <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--tertiary)" />
+            </marker>
+          </defs>
+
+          <!-- Outer continuous monitoring ring -->
+          <circle cx="230" cy="180" r="142" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 5" />
+          <text x="230" y="25" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" letter-spacing="1.2">CONTINUOUS MONITORING &amp; EVALUATION</text>
+
+          <!-- Connecting arrows between the 4 stages -->
+          <path d="M 285 84 Q 345 102 356 146" fill="none" stroke="var(--tertiary)" stroke-width="2" marker-end="url(#cycle-arrow)" />
+          <path d="M 356 214 Q 342 260 286 276" fill="none" stroke="var(--tertiary)" stroke-width="2" marker-end="url(#cycle-arrow)" />
+          <path d="M 174 276 Q 118 260 104 214" fill="none" stroke="var(--tertiary)" stroke-width="2" marker-end="url(#cycle-arrow)" />
+          <path d="M 104 146 Q 118 102 174 84" fill="none" stroke="var(--tertiary)" stroke-width="2" marker-end="url(#cycle-arrow)" />
+
+          <!-- Center thesis badge -->
+          <circle cx="230" cy="180" r="54" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="230" y="174" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">Continuous</text>
+          <text x="230" y="192" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10.5">INTERCONNECTED</text>
+
+          <!-- Stage 1 Top -->
+          <g id="cycle-node-1" class="cycle-node is-active" tabindex="0" role="button" aria-label="Stage 1: Initial Mapping" onclick="selectCycleStage(1)" onkeydown="handleCycleKey(event, 1)">
+            <rect x="155" y="48" width="150" height="54" rx="10" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="230" y="70" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">STAGE 01</text>
+            <text x="230" y="88" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">Initial Mapping</text>
+          </g>
+
+          <!-- Stage 2 Right -->
+          <g id="cycle-node-2" class="cycle-node" tabindex="0" role="button" aria-label="Stage 2: Supply Chain Analysis" onclick="selectCycleStage(2)" onkeydown="handleCycleKey(event, 2)">
+            <rect x="292" y="153" width="152" height="54" rx="10" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="368" y="175" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">STAGE 02</text>
+            <text x="368" y="193" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">Chain Analysis</text>
+          </g>
+
+          <!-- Stage 3 Bottom -->
+          <g id="cycle-node-3" class="cycle-node" tabindex="0" role="button" aria-label="Stage 3: Refining the Supply Chain Map" onclick="selectCycleStage(3)" onkeydown="handleCycleKey(event, 3)">
+            <rect x="155" y="258" width="150" height="54" rx="10" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="230" y="280" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">STAGE 03</text>
+            <text x="230" y="298" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">Refining the Map</text>
+          </g>
+
+          <!-- Stage 4 Left -->
+          <g id="cycle-node-4" class="cycle-node" tabindex="0" role="button" aria-label="Stage 4: Supply Chain Upgrading" onclick="selectCycleStage(4)" onkeydown="handleCycleKey(event, 4)">
+            <rect x="16" y="153" width="152" height="54" rx="10" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="92" y="175" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">STAGE 04</text>
+            <text x="92" y="193" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">Chain Upgrading</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card" id="cycle-detail-panel" aria-live="polite">
+        <span class="tag tag-ochre" id="cycle-detail-tag">Stage 01 of 04</span>
+        <h2 id="cycle-heading" style="margin-top: var(--space-sm);">Initial Mapping of the Supply Chain</h2>
+        <p id="cycle-detail-desc" style="margin-top: var(--space-sm);">
+          Establishes a foundational picture of the selected product's chain—capturing major actors, core functions, business relationships, and physical product movement from origin to final consumer.
+        </p>
+        <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--border-soft); display: grid; gap: var(--space-xs);">
+          <span class="mono-label">Primary Output</span>
+          <strong id="cycle-detail-output">Basic supply chain map across eight diagnostic questions</strong>
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-primary" id="cycle-jump-btn" onclick="jumpToSection('stage-1')">
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+            <span>Explore Stage 1</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 1: INITIAL MAPPING -->
+    <section id="stage-1" class="section-block reveal-item" aria-labelledby="s1-title">
+      <div class="section-header">
+        <span class="kicker">Stage 1 · Initial Mapping</span>
+        <h2 id="s1-title">Eight diagnostic questions trace the product from origin to consumer</h2>
+        <p>
+          An initial map creates a shared baseline of how a product's chain works. Rather than collecting exhaustive data immediately, analysts answer eight core questions to represent major actors, functions, relationships, and product movement.
+        </p>
+      </div>
+
+      <div class="svg-frame">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <span class="mono-label">Interactive Chain Schematic · Select a question below to highlight its segment</span>
+          <span class="tag tag-leaf" id="s1-active-node-badge">Origin &amp; Production</span>
+        </div>
+
+        <svg viewBox="0 0 880 215" role="img" aria-label="Agricultural supply chain flow from input suppliers to final consumers with supporting institutions">
+          <defs>
+            <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--outline)" />
+            </marker>
+          </defs>
+
+          <!-- Flow arrows -->
+          <line x1="138" y1="62" x2="156" y2="62" stroke="var(--outline)" stroke-width="2" marker-end="url(#flow-arrow)" />
+          <line x1="284" y1="62" x2="302" y2="62" stroke="var(--outline)" stroke-width="2" marker-end="url(#flow-arrow)" />
+          <line x1="430" y1="62" x2="448" y2="62" stroke="var(--outline)" stroke-width="2" marker-end="url(#flow-arrow)" />
+          <line x1="576" y1="62" x2="594" y2="62" stroke="var(--outline)" stroke-width="2" marker-end="url(#flow-arrow)" />
+          <line x1="722" y1="62" x2="740" y2="62" stroke="var(--outline)" stroke-width="2" marker-end="url(#flow-arrow)" />
+
+          <!-- Nodes -->
+          <g id="s1-node-inputs" class="chain-node" tabindex="0" role="button" aria-label="Input Suppliers" onclick="selectS1Question(1)" onkeydown="handleS1Key(event, 1)">
+            <rect x="12" y="26" width="124" height="72" rx="10" />
+            <text x="74" y="54" text-anchor="middle" font-size="12" font-weight="700">Input</text>
+            <text x="74" y="72" text-anchor="middle" font-size="12" font-weight="700">Suppliers</text>
+          </g>
+
+          <g id="s1-node-production" class="chain-node is-highlighted" tabindex="0" role="button" aria-label="Origin and Production" onclick="selectS1Question(0)" onkeydown="handleS1Key(event, 0)">
+            <rect x="158" y="26" width="124" height="72" rx="10" />
+            <text x="220" y="54" text-anchor="middle" font-size="12" font-weight="700">Origin &amp;</text>
+            <text x="220" y="72" text-anchor="middle" font-size="12" font-weight="700">Production</text>
+          </g>
+
+          <g id="s1-node-collection" class="chain-node" tabindex="0" role="button" aria-label="Collection and Transport" onclick="selectS1Question(3)" onkeydown="handleS1Key(event, 3)">
+            <rect x="304" y="26" width="124" height="72" rx="10" />
+            <text x="366" y="54" text-anchor="middle" font-size="12" font-weight="700">Collection &amp;</text>
+            <text x="366" y="72" text-anchor="middle" font-size="12" font-weight="700">Transport</text>
+          </g>
+
+          <g id="s1-node-processing" class="chain-node" tabindex="0" role="button" aria-label="Processing" onclick="selectS1Question(4)" onkeydown="handleS1Key(event, 4)">
+            <rect x="450" y="26" width="124" height="72" rx="10" />
+            <text x="512" y="63" text-anchor="middle" font-size="12" font-weight="700">Processing</text>
+          </g>
+
+          <g id="s1-node-distribution" class="chain-node" tabindex="0" role="button" aria-label="Purchase and Distribution" onclick="selectS1Question(5)" onkeydown="handleS1Key(event, 5)">
+            <rect x="596" y="26" width="124" height="72" rx="10" />
+            <text x="658" y="54" text-anchor="middle" font-size="12" font-weight="700">Purchase &amp;</text>
+            <text x="658" y="72" text-anchor="middle" font-size="12" font-weight="700">Distribution</text>
+          </g>
+
+          <g id="s1-node-consumers" class="chain-node" tabindex="0" role="button" aria-label="Final Consumers" onclick="selectS1Question(6)" onkeydown="handleS1Key(event, 6)">
+            <rect x="742" y="26" width="126" height="72" rx="10" />
+            <text x="805" y="54" text-anchor="middle" font-size="12" font-weight="700">Final</text>
+            <text x="805" y="72" text-anchor="middle" font-size="12" font-weight="700">Consumers</text>
+          </g>
+
+          <!-- Supporting Institutions Foundation -->
+          <line x1="220" y1="136" x2="220" y2="104" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <line x1="440" y1="136" x2="440" y2="104" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <line x1="658" y1="136" x2="658" y2="104" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+          <g id="s1-node-institutions" class="chain-node" tabindex="0" role="button" aria-label="Supporting Institutions and Services" onclick="selectS1Question(7)" onkeydown="handleS1Key(event, 7)">
+            <rect x="12" y="138" width="856" height="58" rx="10" />
+            <text x="440" y="164" text-anchor="middle" font-size="12.5" font-weight="700">Supporting Institutions &amp; Services</text>
+            <text x="440" y="182" text-anchor="middle" font-size="11">Extension, research, credit, producer associations, certification, infrastructure</text>
+          </g>
+        </svg>
+
+        <div class="q-pill-grid" style="margin-top: var(--space-lg);">
+          <button type="button" class="q-pill is-active" onclick="selectS1Question(0)"><span class="q-num">01</span><span>Where does the product originate?</span></button>
+          <button type="button" class="q-pill" onclick="selectS1Question(1)"><span class="q-num">02</span><span>Who supplies the required inputs?</span></button>
+          <button type="button" class="q-pill" onclick="selectS1Question(2)"><span class="q-num">03</span><span>Who is responsible for production?</span></button>
+          <button type="button" class="q-pill" onclick="selectS1Question(3)"><span class="q-num">04</span><span>How are products collected and transported?</span></button>
+          <button type="button" class="q-pill" onclick="selectS1Question(4)"><span class="q-num">05</span><span>Where does processing take place?</span></button>
+          <button type="button" class="q-pill" onclick="selectS1Question(5)"><span class="q-num">06</span><span>Who purchases and distributes the products?</span></button>
+          <button type="button" class="q-pill" onclick="selectS1Question(6)"><span class="q-num">07</span><span>How do products reach final consumers?</span></button>
+          <button type="button" class="q-pill" onclick="selectS1Question(7)"><span class="q-num">08</span><span>Which institutions support the supply chain?</span></button>
+        </div>
+
+        <div class="card-deep" style="margin-top: var(--space-md);" aria-live="polite">
+          <span class="mono-label" id="s1-q-kicker">Mapping Question 01</span>
+          <h3 id="s1-q-title" style="margin-top: var(--space-xs);">Where does the product originate?</h3>
+          <p id="s1-q-body" style="margin-top: var(--space-xs);">
+            Identifies the primary agro-ecological zones, smallholder plots, or estates where cultivation begins, establishing the geographic starting point of product movement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: SUPPLY CHAIN ANALYSIS -->
+    <section id="stage-2" class="section-block reveal-item" aria-labelledby="s2-title">
+      <div class="section-header">
+        <span class="kicker">Stage 2 · Supply Chain Analysis</span>
+        <h2 id="s2-title">Performance metrics, SWOT constraints, and governance expose where value leaks</h2>
+        <p>
+          Supply chain analysis examines performance, relationships, costs, constraints, and opportunities across every stage—identifying sector strengths and weaknesses alongside structural opportunities for improvement.
+        </p>
+      </div>
+
+      <!-- Part 2A: Four Dimensions of Performance + Diagnostic Self-Check -->
+      <div class="split-layout">
+        <div class="card">
+          <span class="mono-label">Four Performance Dimensions</span>
+          <div class="tab-bar" id="perf-tab-bar" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+            <button type="button" class="tab-btn is-active" onclick="selectPerfTab('production')">1. Production</button>
+            <button type="button" class="tab-btn" onclick="selectPerfTab('marketing')">2. Marketing</button>
+            <button type="button" class="tab-btn" onclick="selectPerfTab('operational')">3. Operational</button>
+            <button type="button" class="tab-btn" onclick="selectPerfTab('financial')">4. Financial</button>
+          </div>
+          <div id="perf-panel" aria-live="polite">
+            <h3 id="perf-title">Production Performance</h3>
+            <p id="perf-summary" style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+              Evaluates farm-level capacity, resource reliability, and cost competitiveness at the origin of the chain.
+            </p>
+            <ul id="perf-list" class="clean-list" style="margin-top: var(--space-md);"></ul>
+          </div>
+        </div>
+
+        <div class="card is-interactive">
+          <span class="mono-label">Interactive Diagnostic · Constraint Stress-Test</span>
+          <h3 style="margin-top: var(--space-xs);">Estimate constraint severity by pillar</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            Adjust each slider (1 = smooth operation, 5 = severe bottleneck) to model where a chain needs immediate Stage 3 refinement.
+          </p>
+
+          <div style="display:grid; gap: var(--space-md); margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="slider-prod">
+                <span>Production Constraints</span>
+                <span id="val-prod">3 / 5</span>
+              </label>
+              <input type="range" id="slider-prod" min="1" max="5" step="1" value="3" oninput="updatePerfDiag('prod', this.value)">
+              <div class="meter-track"><div id="bar-prod" class="meter-fill is-warn" style="width: 60%;"></div></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="slider-mkt">
+                <span>Marketing Constraints</span>
+                <span id="val-mkt">4 / 5</span>
+              </label>
+              <input type="range" id="slider-mkt" min="1" max="5" step="1" value="4" oninput="updatePerfDiag('mkt', this.value)">
+              <div class="meter-track"><div id="bar-mkt" class="meter-fill is-alert" style="width: 80%;"></div></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="slider-ops">
+                <span>Operational Constraints (e.g., post-harvest loss)</span>
+                <span id="val-ops">4 / 5</span>
+              </label>
+              <input type="range" id="slider-ops" min="1" max="5" step="1" value="4" oninput="updatePerfDiag('ops', this.value)">
+              <div class="meter-track"><div id="bar-ops" class="meter-fill is-alert" style="width: 80%;"></div></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="slider-fin">
+                <span>Financial Constraints</span>
+                <span id="val-fin">2 / 5</span>
+              </label>
+              <input type="range" id="slider-fin" min="1" max="5" step="1" value="2" oninput="updatePerfDiag('fin', this.value)">
+              <div class="meter-track"><div id="bar-fin" class="meter-fill" style="width: 40%;"></div></div>
+            </div>
+          </div>
+
+          <div class="card-deep" style="margin-top: var(--space-md); padding: var(--space-md);" aria-live="polite">
+            <span class="mono-label">Priority Diagnostic</span>
+            <p id="diag-verdict" style="margin-top: var(--space-xs); font-weight: 600;">
+              High pressure on Marketing and Operational pillars—prioritize intermediary margins, post-harvest handling, and transport bottlenecks.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2B: SWOT Analysis -->
+      <div style="display:grid; gap: var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:var(--space-md);">
+          <div>
+            <span class="mono-label">Identifying Supply Chain Constraints</span>
+            <h3 style="margin-top: var(--space-xs);">SWOT Analysis separates immediate fixes from external opportunities</h3>
+            <p style="color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              A constraint is any factor restricting effective operation or development. SWOT findings indicate which weaknesses require urgent attention and which opportunities can be developed.
+            </p>
+          </div>
+          <div class="tab-bar" role="group" aria-label="Filter SWOT dimensions">
+            <button type="button" class="tab-btn is-active" onclick="filterSwot('all')">All Four</button>
+            <button type="button" class="tab-btn" onclick="filterSwot('internal')">Internal (S / W)</button>
+            <button type="button" class="tab-btn" onclick="filterSwot('external')">External (O / T)</button>
+          </div>
+        </div>
+
+        <div class="swot-grid">
+          <div class="swot-cell" data-swot-group="internal">
+            <span class="tag tag-leaf">Strengths · Internal</span>
+            <h3>What advantages does the existing supply chain possess?</h3>
+            <p style="color: var(--on-surface-variant);">
+              Captures existing assets—such as unique agro-climatic quality, skilled grower clusters, established processing capacity, or reliable local institutions.
+            </p>
+          </div>
+          <div class="swot-cell" data-swot-group="internal">
+            <span class="tag tag-ochre">Weaknesses · Internal</span>
+            <h3>What internal problems reduce its performance?</h3>
+            <p style="color: var(--on-surface-variant);">
+              Pinpoints internal constraints—such as high post-harvest losses, fragmented input supply, inconsistent grading, or limited producer access to credit.
+            </p>
+          </div>
+          <div class="swot-cell" data-swot-group="external">
+            <span class="tag tag-leaf">Opportunities · External</span>
+            <h3>What external conditions can support development?</h3>
+            <p style="color: var(--on-surface-variant);">
+              Identifies supportive external shifts—such as rising export demand, value-added niche markets, supportive public programs, or new processing technologies.
+            </p>
+          </div>
+          <div class="swot-cell" data-swot-group="external">
+            <span class="tag tag-ochre">Threats · External</span>
+            <h3>What external factors may negatively affect the chain?</h3>
+            <p style="color: var(--on-surface-variant);">
+              Flags external vulnerabilities—such as climate variability, volatile global prices, stricter buyer import standards, or input cost shocks.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2C: Supply Chain Governance & Fairness (Single Pale-Leaf Highlight Card) -->
+      <div class="split-layout">
+        <div class="card is-leaf-highlight">
+          <span class="mono-label">Supply Chain Governance · Key Insight</span>
+          <h3 style="margin-top: var(--space-sm);">Operational efficiency does not guarantee economic fairness</h3>
+          <p style="margin-top: var(--space-sm);">
+            A supply chain may be operationally efficient—moving goods rapidly with low waste—yet remain economically unfair if small producers receive a disproportionately low share of the final market value.
+          </p>
+          <p style="margin-top: var(--space-md); font-weight: 700;">Five Governance Questions:</p>
+          <ul class="clean-list" style="margin-top: var(--space-xs);">
+            <li>Who determines product prices?</li>
+            <li>Who establishes quality standards?</li>
+            <li>Who has greater bargaining power?</li>
+            <li>Who controls access to major markets?</li>
+            <li>Who bears the greatest operational and market risks?</li>
+          </ul>
+        </div>
+
+        <div class="card is-interactive">
+          <span class="mono-label">Governance Structure Comparison</span>
+          <h3 style="margin-top: var(--space-xs);">How coordination shifts power and risk</h3>
+          <div class="tab-bar" id="gov-tab-bar" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+            <button type="button" class="tab-btn is-active" onclick="selectGovMode('unbalanced')">Concentrated Buyer Control</button>
+            <button type="button" class="tab-btn" onclick="selectGovMode('balanced')">Cooperative / Shared Governance</button>
+          </div>
+          <div id="gov-readout" style="display:grid; gap: var(--space-sm);" aria-live="polite">
+            <div class="card-deep" style="padding: var(--space-md);">
+              <span class="mono-label">Price &amp; Standards</span>
+              <p id="gov-price" style="margin-top: var(--space-xs);">Lead buyers or dominant intermediaries dictate farm-gate prices and grading terms unilaterally.</p>
+            </div>
+            <div class="card-deep" style="padding: var(--space-md);">
+              <span class="mono-label">Market Access &amp; Bargaining Power</span>
+              <p id="gov-access" style="margin-top: var(--space-xs);">Smallholders sell individually at the farm gate with limited price information and low bargaining leverage.</p>
+            </div>
+            <div class="card-deep" style="padding: var(--space-md);">
+              <span class="mono-label">Risk Allocation</span>
+              <p id="gov-risk" style="margin-top: var(--space-xs);">Small producers absorb weather, spoilage, and rejection risks while receiving a narrow share of final retail value.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: REFINING THE SUPPLY CHAIN MAP -->
+    <section id="stage-3" class="section-block reveal-item" aria-labelledby="s3-title">
+      <div class="section-header">
+        <span class="kicker">Stage 3 · Refining the Supply Chain Map</span>
+        <h2 id="s3-title">Five disciplined field steps sharpen the map around real objectives</h2>
+        <p>
+          Refining the map incorporates detailed, accurate information aligned with identified research objectives and improvement opportunities—avoiding unnecessary clutter while illuminating critical relationships and problems.
+        </p>
+      </div>
+
+      <!-- Step 1 & Step 2 Interactive Focus -->
+      <div class="split-equal">
+        <div class="card">
+          <span class="tag tag-ochre">Step 1 · Define Areas of Interest</span>
+          <h3 style="margin-top: var(--space-sm);">Select what actually needs investigation</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Choose an investigation focus to see what Stage 3 tracks—for example, if post-harvest losses are the main concern, focus on harvesting, collection, handling, transport, storage, and distribution.
+          </p>
+          <div class="field-group" style="margin-top: var(--space-md);">
+            <label class="field-label" for="interest-select">Area of Interest</label>
+            <select id="interest-select" onchange="updateInterestFocus(this.value)">
+              <option value="movement">Physical movement of products (e.g., post-harvest losses)</option>
+              <option value="flows">Service and information flows</option>
+              <option value="wages">Employment and wage structures</option>
+              <option value="buyers">Sales destinations and major buyers</option>
+              <option value="trade">Import and export activities</option>
+              <option value="values">Production and sales values</option>
+              <option value="costs">Input costs and net output values</option>
+            </select>
+          </div>
+          <div class="card-deep" style="margin-top: var(--space-md);" aria-live="polite">
+            <span class="mono-label">Field Focus</span>
+            <p id="interest-detail" style="margin-top: var(--space-xs);">
+              Trace harvesting practices, field collection, handling containers, transport duration, storage conditions, and distribution handoffs where quality degrades or volume is lost.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-leaf">Step 2 · Identify Entry Point</span>
+          <h3 style="margin-top: var(--space-sm);">Your entry point sets the investigation scope</h3>
+          <div class="tab-bar" id="ep-tab-bar" style="margin-top: var(--space-sm);">
+            <button type="button" class="tab-btn is-active" onclick="selectEntryPoint('farmers')">Farmers</button>
+            <button type="button" class="tab-btn" onclick="selectEntryPoint('processors')">Processors</button>
+            <button type="button" class="tab-btn" onclick="selectEntryPoint('retailers')">Retailers</button>
+          </div>
+          <div class="svg-frame" style="margin-top: var(--space-md); padding: var(--space-md); box-shadow: none; background: var(--background);">
+            <svg viewBox="0 0 420 110" role="img" aria-label="Entry point investigation scope diagram">
+              <rect x="10" y="25" width="118" height="60" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="69" y="49" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="9.5">UPSTREAM</text>
+              <text id="ep-up-text" x="69" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11.5" font-weight="700">Input Suppliers</text>
+
+              <rect x="151" y="20" width="118" height="70" rx="8" fill="var(--primary)" />
+              <text x="210" y="46" text-anchor="middle" fill="var(--primary-container)" font-family="var(--font-label)" font-size="9.5">ENTRY POINT</text>
+              <text id="ep-mid-text" x="210" y="67" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="12.5" font-weight="700">Farmers</text>
+
+              <rect x="292" y="25" width="118" height="60" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="351" y="49" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="9.5">DOWNSTREAM</text>
+              <text id="ep-down-text" x="351" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11.5" font-weight="700">Collectors &amp; Buyers</text>
+            </svg>
+          </div>
+          <p id="ep-desc" style="margin-top: var(--space-sm); font-size: 0.96875rem;" aria-live="polite">
+            When farmers are the main concern, investigate their input suppliers, on-farm production activities, village collectors, and primary buyers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3: Detailed Sub-Maps -->
+      <div class="card">
+        <span class="tag tag-loam">Step 3 · Plan Detailed Maps of Particular Parts</span>
+        <h3 style="margin-top: var(--space-sm);">Complement the master map without overcomplicating it</h3>
+        <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+          While the overall map gives a clear picture of the complete chain, five specialized relationships often warrant separate sub-maps:
+        </p>
+        <div class="chip-grid" style="margin-top: var(--space-md);">
+          <span class="tag tag-ochre">1. Networks of subcontractors</span>
+          <span class="tag tag-ochre">2. Sources &amp; movement of technical knowledge</span>
+          <span class="tag tag-ochre">3. Supporting organizations &amp; institutional ties</span>
+          <span class="tag tag-ochre">4. Wage structures &amp; skill shortages</span>
+          <span class="tag tag-ochre">5. Producer–major buyer relationships</span>
+        </div>
+      </div>
+
+      <!-- Step 4: Field Surveys -->
+      <div class="card-wrapper">
+        <div class="card">
+          <span class="tag tag-leaf">Step 4 · Conduct Field Surveys</span>
+          <h3 style="margin-top: var(--space-sm);">Pair quantitative measurements with qualitative context and secondary records</h3>
+          <div class="card-inner-split" style="margin-top: var(--space-md);">
+            <div class="card-deep">
+              <span class="mono-label">Quantitative Information (7 Core Metrics)</span>
+              <ul class="clean-list" style="margin-top: var(--space-sm);">
+                <li>Production quantities</li>
+                <li>Number of workers</li>
+                <li>Wages</li>
+                <li>Sales volumes</li>
+                <li>Prices across stages</li>
+                <li>Transportation and storage costs</li>
+                <li>Working hours</li>
+              </ul>
+            </div>
+            <div class="card-deep">
+              <span class="mono-label">Qualitative Information (6 Context Lenses)</span>
+              <ul class="clean-list" style="margin-top: var(--space-sm);">
+                <li>Stakeholder attitudes and perceptions</li>
+                <li>Working conditions</li>
+                <li>Business relationships</li>
+                <li>Operational challenges</li>
+                <li>Market information-sharing practices</li>
+                <li>Reasons behind business decisions</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="split-equal" style="margin-top: var(--space-md);">
+            <div>
+              <span class="mono-label">Primary Data Collection Methods</span>
+              <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                Structured questionnaires · Semi-structured interviews · Key informant interviews · Focus group discussions · Direct observations · Stakeholder consultations.
+              </p>
+            </div>
+            <div>
+              <span class="mono-label">Secondary Information Sources</span>
+              <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                Government departments · Statistical offices · Research institutions · Cooperatives · Producer associations · Banks · Industry organizations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Evaluate the Findings -->
+      <div class="card-deep">
+        <span class="tag tag-ochre">Step 5 · Evaluate the Findings</span>
+        <h3 style="margin-top: var(--space-sm);">Three evaluation tests pinpoint leverage points and agents of change</h3>
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <div class="card">
+            <span class="mono-label">01 · Capability Gap</span>
+            <h4 style="margin-top: var(--space-xs);">Buyer Expectations vs. Producer Capabilities</h4>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem; color: var(--on-surface-variant);">
+              Compare quality, volume, and delivery expectations of buyers against what local producers can realistically deliver today.
+            </p>
+          </div>
+          <div class="card">
+            <span class="mono-label">02 · Power Map</span>
+            <h4 style="margin-top: var(--space-xs);">Governance &amp; Power Relationships</h4>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem; color: var(--on-surface-variant);">
+              Organize findings in stakeholder-friendly formats that clarify who controls pricing, standards, and market entry.
+            </p>
+          </div>
+          <div class="card">
+            <span class="mono-label">03 · Leverage</span>
+            <h4 style="margin-top: var(--space-xs);">Agents of Change (e.g., Farmers' Cooperative)</h4>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem; color: var(--on-surface-variant);">
+              Identify where a single intervention generates chain-wide gains—such as a cooperative organizing production, coordinating marketing, strengthening bargaining power, and opening market access.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: UPGRADING & MONITORING -->
+    <section id="stage-4" class="section-block reveal-item" aria-labelledby="s4-title">
+      <div class="section-header">
+        <span class="kicker">Stage 4 · Supply Chain Upgrading</span>
+        <h2 id="s4-title">Seven upgrading pathways raise competitiveness and social value</h2>
+        <p>
+          Supply chain upgrading improves enterprise competitiveness and value-creating capacity through innovation, improved processes, new products, and better market opportunities—increasing economic performance while generating positive social development outcomes.
+        </p>
+      </div>
+
+      <div class="card-grid" id="upgrading-grid">
+        <button type="button" class="upgrade-card is-selected" onclick="selectUpgradeType(0)">
+          <span class="mono-label">Type 01</span>
+          <h3>Product Upgrading</h3>
+          <p style="font-size:0.9375rem;">Moving into higher-value, higher-quality, or differentiated product lines.</p>
+        </button>
+        <button type="button" class="upgrade-card" onclick="selectUpgradeType(1)">
+          <span class="mono-label">Type 02</span>
+          <h3>Process Upgrading</h3>
+          <p style="font-size:0.9375rem;">Reorganizing production or post-harvest workflows to raise efficiency and cut waste.</p>
+        </button>
+        <button type="button" class="upgrade-card" onclick="selectUpgradeType(2)">
+          <span class="mono-label">Type 03</span>
+          <h3>Functional Upgrading</h3>
+          <p style="font-size:0.9375rem;">Acquiring new higher-margin roles such as grading, packaging, or direct marketing.</p>
+        </button>
+        <button type="button" class="upgrade-card" onclick="selectUpgradeType(3)">
+          <span class="mono-label">Type 04</span>
+          <h3>Market Upgrading</h3>
+          <p style="font-size:0.9375rem;">Entering higher-value domestic, institutional, or international export channels.</p>
+        </button>
+        <button type="button" class="upgrade-card" onclick="selectUpgradeType(4)">
+          <span class="mono-label">Type 05</span>
+          <h3>Supply Upgrading</h3>
+          <p style="font-size:0.9375rem;">Strengthening input quality, raw-material consistency, and upstream reliability.</p>
+        </button>
+        <button type="button" class="upgrade-card" onclick="selectUpgradeType(5)">
+          <span class="mono-label">Type 06</span>
+          <h3>Inter-chain Upgrading</h3>
+          <p style="font-size:0.9375rem;">Applying capabilities learned in one chain to enter a new, higher-value sector.</p>
+        </button>
+        <button type="button" class="upgrade-card" onclick="selectUpgradeType(6)">
+          <span class="mono-label">Type 07</span>
+          <h3>Intra-chain Upgrading</h3>
+          <p style="font-size:0.9375rem;">Deepening coordination, trust, and joint problem-solving within the existing chain.</p>
+        </button>
+      </div>
+
+      <div class="card-deep" id="upgrade-detail-box" aria-live="polite">
+        <span class="tag tag-leaf" id="upgrade-detail-tag">Selected · Type 01</span>
+        <h3 id="upgrade-detail-title" style="margin-top: var(--space-sm);">Product Upgrading</h3>
+        <p id="upgrade-detail-body" style="margin-top: var(--space-xs);">
+          Moving into more sophisticated, higher-quality, or differentiated product lines—such as improved cultivars, clean grading, certification, or value-added derivatives—to earn stronger unit prices.
+        </p>
+      </div>
+
+      <!-- Monitoring and Evaluation -->
+      <div id="monitoring" style="display:grid; gap: var(--space-md); margin-top: var(--space-lg);">
+        <div>
+          <span class="kicker">Continuous Monitoring &amp; Evaluation</span>
+          <h3>Six indicator domains verify whether upgrading delivers sustained gains</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Monitoring must be continuous because agricultural supply chains constantly respond to shifting market conditions, consumer requirements, technology, and environmental factors.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="canopy-table">
+            <thead>
+              <tr>
+                <th>Performance Area</th>
+                <th>Key Monitoring Indicators</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Economic</strong></td>
+                <td>Profitability, production costs, and value addition</td>
+                <td>Confirms whether interventions raise net returns rather than just gross volume.</td>
+              </tr>
+              <tr>
+                <td><strong>Operational</strong></td>
+                <td>Lead time, delivery reliability, and productivity</td>
+                <td>Tracks whether workflow improvements reduce delays and handling bottlenecks.</td>
+              </tr>
+              <tr>
+                <td><strong>Marketing</strong></td>
+                <td>Market access, sales volume, and market share</td>
+                <td>Verifies that upgraded products reach and hold stronger buyer channels.</td>
+              </tr>
+              <tr>
+                <td><strong>Quality</strong></td>
+                <td>Product quality and rejection rates</td>
+                <td>Measures compliance with buyer specifications and post-harvest integrity.</td>
+              </tr>
+              <tr>
+                <td><strong>Social</strong></td>
+                <td>Employment, wages, and working conditions</td>
+                <td>Ensures competitiveness translates into equitable livelihoods across workers and growers.</td>
+              </tr>
+              <tr>
+                <td><strong>Environmental</strong></td>
+                <td>Waste generation, resource efficiency, and environmental impact</td>
+                <td>Monitors ecological sustainability across farming, processing, and transport.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SRI LANKA CASE STUDY WORKSPACE -->
+    <section id="sri-lanka-studio" class="section-block reveal-item" aria-labelledby="studio-title">
+      <div class="section-header">
+        <span class="kicker">Applied Assignment · Sri Lankan Agricultural Product</span>
+        <h2 id="studio-title">Supply Chain Development Team Workspace</h2>
+        <p>
+          Apply the lecture's five-stage team blueprint to a selected agricultural product in Sri Lanka. Your draft automatically saves in your notebook session and can be exported as a structured brief.
+        </p>
+      </div>
+
+      <!-- Reference Assignment Blueprint Table -->
+      <div class="table-wrap">
+        <table class="canopy-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Core Team Activities</th>
+              <th>Expected Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Initial Mapping</strong></td>
+              <td>Identify actors, activities, and market channels.</td>
+              <td>Basic supply chain map</td>
+            </tr>
+            <tr>
+              <td><strong>2. Supply Chain Analysis</strong></td>
+              <td>Identify major strengths, weaknesses, and constraints.</td>
+              <td>SWOT analysis</td>
+            </tr>
+            <tr>
+              <td><strong>3. Refining the Map</strong></td>
+              <td>Select an entry point, identify information gaps, and relevant stakeholders to interview.</td>
+              <td>Detailed map and data collection plan</td>
+            </tr>
+            <tr>
+              <td><strong>4. Upgrading</strong></td>
+              <td>Propose suitable upgrading strategies.</td>
+              <td>Three practical improvement strategies</td>
+            </tr>
+            <tr>
+              <td><strong>5. Monitoring</strong></td>
+              <td>Select indicators to measure improvements.</td>
+              <td>Performance indicators</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Workspace Form -->
+      <div class="card is-interactive" style="display:grid; gap: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); padding-bottom:var(--space-md); border-bottom:var(--border-soft);">
+          <div>
+            <span class="mono-label">Team Plan Progress</span>
+            <div style="display:flex; align-items:baseline; gap:var(--space-md); margin-top:var(--space-xs);">
+              <span class="key-fig" id="plan-progress-count">0 / 5</span>
+              <span style="color:var(--on-surface-variant); font-weight:600;">Stages Drafted</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="exportTeamPlan()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Export Plan (.txt)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-plan-btn" onclick="resetTeamPlan(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reset Plan</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="status-note" id="workspace-status" aria-live="polite">
+          Start by naming your selected Sri Lankan agricultural product below—every edit saves automatically.
+        </p>
+
+        <!-- Product & Stage 1 -->
+        <div class="split-equal">
+          <div class="field-group">
+            <label class="field-label" for="ws-product">Selected Agricultural Product in Sri Lanka</label>
+            <input type="text" id="ws-product" placeholder="e.g., Ceylon Cinnamon, Black Pepper, Tea, Mango, Paddy" oninput="handleWorkspaceInput()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ws-stage1">Stage 1 · Actors, Activities &amp; Market Channels</label>
+            <textarea id="ws-stage1" placeholder="List input suppliers, growers, collectors, processors, exporters/retailers, and supporting institutions…" oninput="handleWorkspaceInput()"></textarea>
+          </div>
+        </div>
+
+        <!-- Stage 2 SWOT -->
+        <div style="display:grid; gap: var(--space-sm);">
+          <span class="mono-label">Stage 2 · SWOT Constraint Summary</span>
+          <div class="split-equal">
+            <div class="field-group">
+              <label class="field-label" for="ws-swot-s">Strength (Internal Advantage)</label>
+              <input type="text" id="ws-swot-s" placeholder="Key existing chain advantage…" oninput="handleWorkspaceInput()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ws-swot-w">Weakness (Internal Constraint)</label>
+              <input type="text" id="ws-swot-w" placeholder="Primary internal bottleneck…" oninput="handleWorkspaceInput()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ws-swot-o">Opportunity (External Support)</label>
+              <input type="text" id="ws-swot-o" placeholder="Market or policy opportunity…" oninput="handleWorkspaceInput()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ws-swot-t">Threat (External Risk)</label>
+              <input type="text" id="ws-swot-t" placeholder="External shock or competition…" oninput="handleWorkspaceInput()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3 Refinement -->
+        <div class="split-equal">
+          <div class="field-group">
+            <label class="field-label" for="ws-entry">Stage 3 · Selected Analysis Entry Point</label>
+            <select id="ws-entry" onchange="handleWorkspaceInput()">
+              <option value="Farmers">Farmers (inspect inputs, production, collectors &amp; buyers)</option>
+              <option value="Processors">Processors (inspect raw material supply, operations &amp; customers)</option>
+              <option value="Retailers">Retailers (inspect suppliers, purchasing terms &amp; consumer demand)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ws-stage3">Stage 3 · Information Gaps &amp; Stakeholders to Interview</label>
+            <textarea id="ws-stage3" placeholder="Identify quantitative/qualitative data gaps, survey methods, and key informants or secondary sources…" oninput="handleWorkspaceInput()"></textarea>
+          </div>
+        </div>
+
+        <!-- Stage 4 Three Practical Upgrading Strategies -->
+        <div style="display:grid; gap: var(--space-sm);">
+          <span class="mono-label">Stage 4 · Three Practical Upgrading Strategies</span>
+          <div class="card-grid">
+            <div class="card-deep" style="display:grid; gap:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="ws-up1-type">Strategy 1 · Upgrading Type</label>
+                <select id="ws-up1-type" onchange="handleWorkspaceInput()">
+                  <option value="Product upgrading">Product upgrading</option>
+                  <option value="Process upgrading">Process upgrading</option>
+                  <option value="Functional upgrading">Functional upgrading</option>
+                  <option value="Market upgrading">Market upgrading</option>
+                  <option value="Supply upgrading">Supply upgrading</option>
+                  <option value="Inter-chain upgrading">Inter-chain upgrading</option>
+                  <option value="Intra-chain upgrading">Intra-chain upgrading</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ws-up1-desc">Strategy 1 · Practical Action</label>
+                <textarea id="ws-up1-desc" placeholder="Describe the concrete intervention and expected agent of change…" oninput="handleWorkspaceInput()"></textarea>
+              </div>
+            </div>
+
+            <div class="card-deep" style="display:grid; gap:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="ws-up2-type">Strategy 2 · Upgrading Type</label>
+                <select id="ws-up2-type" onchange="handleWorkspaceInput()">
+                  <option value="Process upgrading">Process upgrading</option>
+                  <option value="Product upgrading">Product upgrading</option>
+                  <option value="Functional upgrading">Functional upgrading</option>
+                  <option value="Market upgrading">Market upgrading</option>
+                  <option value="Supply upgrading">Supply upgrading</option>
+                  <option value="Inter-chain upgrading">Inter-chain upgrading</option>
+                  <option value="Intra-chain upgrading">Intra-chain upgrading</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ws-up2-desc">Strategy 2 · Practical Action</label>
+                <textarea id="ws-up2-desc" placeholder="Describe the concrete intervention and expected agent of change…" oninput="handleWorkspaceInput()"></textarea>
+              </div>
+            </div>
+
+            <div class="card-deep" style="display:grid; gap:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="ws-up3-type">Strategy 3 · Upgrading Type</label>
+                <select id="ws-up3-type" onchange="handleWorkspaceInput()">
+                  <option value="Market upgrading">Market upgrading</option>
+                  <option value="Product upgrading">Product upgrading</option>
+                  <option value="Process upgrading">Process upgrading</option>
+                  <option value="Functional upgrading">Functional upgrading</option>
+                  <option value="Supply upgrading">Supply upgrading</option>
+                  <option value="Inter-chain upgrading">Inter-chain upgrading</option>
+                  <option value="Intra-chain upgrading">Intra-chain upgrading</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ws-up3-desc">Strategy 3 · Practical Action</label>
+                <textarea id="ws-up3-desc" placeholder="Describe the concrete intervention and expected agent of change…" oninput="handleWorkspaceInput()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 5 Monitoring Indicators -->
+        <div style="display:grid; gap: var(--space-sm);">
+          <span class="mono-label">Stage 5 · Select Performance Indicators to Measure Improvements</span>
+          <div class="chip-grid" id="indicator-chips">
+            <label class="check-chip"><input type="checkbox" value="Economic: Profitability &amp; value addition" onchange="handleIndicatorToggle(this)"> Economic · Profitability &amp; value addition</label>
+            <label class="check-chip"><input type="checkbox" value="Operational: Lead time &amp; delivery reliability" onchange="handleIndicatorToggle(this)"> Operational · Lead time &amp; reliability</label>
+            <label class="check-chip"><input type="checkbox" value="Marketing: Market access &amp; market share" onchange="handleIndicatorToggle(this)"> Marketing · Market access &amp; share</label>
+            <label class="check-chip"><input type="checkbox" value="Quality: Product quality &amp; rejection rates" onchange="handleIndicatorToggle(this)"> Quality · Product quality &amp; rejections</label>
+            <label class="check-chip"><input type="checkbox" value="Social: Employment, wages &amp; working conditions" onchange="handleIndicatorToggle(this)"> Social · Employment &amp; wages</label>
+            <label class="check-chip"><input type="checkbox" value="Environmental: Waste &amp; resource efficiency" onchange="handleIndicatorToggle(this)"> Environmental · Waste &amp; resource efficiency</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>Source &amp; Course Attribution</strong>
+      <span>
+        Grounded in Lecture 5 (PMT 384-2 — Supply Chain Management) by Ms. M.W.K.K. Dilrukshi, Department of Export Agriculture, Faculty of Animal Science and Export Agriculture, Uva Wellassa University of Sri Lanka.
+      </span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CYCLE_STAGES = [
+      {
+        num: 1,
+        tag: `Stage 01 of 04`,
+        title: `Initial Mapping of the Supply Chain`,
+        desc: `Establishes a foundational picture of the selected product's chain—capturing major actors, core functions, business relationships, and physical product movement from origin to final consumer.`,
+        output: `Basic supply chain map across eight diagnostic questions`,
+        target: `stage-1`,
+        btnLabel: `Explore Stage 1`
+      },
+      {
+        num: 2,
+        tag: `Stage 02 of 04`,
+        title: `Supply Chain Analysis`,
+        desc: `Examines production, marketing, operational, and financial performance alongside SWOT constraints and governance power—identifying both inefficiencies and unfair value distribution.`,
+        output: `Performance scorecard, SWOT matrix, and governance review`,
+        target: `stage-2`,
+        btnLabel: `Explore Stage 2`
+      },
+      {
+        num: 3,
+        tag: `Stage 03 of 04`,
+        title: `Refining the Supply Chain Map`,
+        desc: `Sharpens the baseline map around defined areas of interest and an analytical entry point, gathering quantitative and qualitative survey evidence to uncover leverage points and agents of change.`,
+        output: `Detailed sub-maps, field survey plan, and leverage evaluation`,
+        target: `stage-3`,
+        btnLabel: `Explore Stage 3`
+      },
+      {
+        num: 4,
+        tag: `Stage 04 of 04`,
+        title: `Supply Chain Upgrading & Continuous Monitoring`,
+        desc: `Deploys targeted upgrading strategies across seven pathways to elevate competitiveness and social outcomes, verified continuously against six monitoring indicator domains.`,
+        output: `Practical upgrading strategies and six-domain M&E indicator set`,
+        target: `stage-4`,
+        btnLabel: `Explore Stage 4`
+      }
+    ];
+
+    const S1_QUESTIONS = [
+      {
+        kicker: `Mapping Question 01`,
+        badge: `Origin & Production`,
+        title: `Where does the product originate?`,
+        body: `Identifies the primary agro-ecological zones, smallholder plots, or estates where cultivation begins, establishing the geographic starting point of product movement.`,
+        nodes: [`s1-node-production`]
+      },
+      {
+        kicker: `Mapping Question 02`,
+        badge: `Input Suppliers`,
+        title: `Who supplies the required inputs?`,
+        body: `Maps providers of seeds, planting material, fertilizers, agro-chemicals, tools, and technical inputs that determine baseline farm productivity and raw material quality.`,
+        nodes: [`s1-node-inputs`]
+      },
+      {
+        kicker: `Mapping Question 03`,
+        badge: `Producers`,
+        title: `Who is responsible for production?`,
+        body: `Clarifies the profile of farmers, farm workers, or producer groups—capturing farm scale, cultivation practices, and on-farm labour roles.`,
+        nodes: [`s1-node-production`]
+      },
+      {
+        kicker: `Mapping Question 04`,
+        badge: `Collection & Transport`,
+        title: `How are products collected and transported?`,
+        body: `Traces assembly points, village collectors, packaging, and transport logistics connecting dispersed farms to processing or wholesale hubs.`,
+        nodes: [`s1-node-collection`]
+      },
+      {
+        kicker: `Mapping Question 05`,
+        badge: `Processing`,
+        title: `Where does processing take place?`,
+        body: `Locates primary sorting, drying, curing, milling, or value-added manufacturing facilities and identifies who operates them.`,
+        nodes: [`s1-node-processing`]
+      },
+      {
+        kicker: `Mapping Question 06`,
+        badge: `Purchase & Distribution`,
+        title: `Who purchases and distributes the products?`,
+        body: `Maps wholesalers, brokers, exporters, and distributors who aggregate volume, manage inventory, and coordinate domestic or export channels.`,
+        nodes: [`s1-node-distribution`]
+      },
+      {
+        kicker: `Mapping Question 07`,
+        badge: `Final Consumers`,
+        title: `How do products reach final consumers?`,
+        body: `Documents retail outlets, supermarkets, specialty buyers, and end-consumer segments that ultimately set demand and quality expectations.`,
+        nodes: [`s1-node-consumers`]
+      },
+      {
+        kicker: `Mapping Question 08`,
+        badge: `Supporting Institutions`,
+        title: `Which institutions support the supply chain?`,
+        body: `Identifies extension services, research bodies, banks, cooperatives, certification agencies, and public departments enabling chain operation.`,
+        nodes: [`s1-node-institutions`],
+        isSupport: true
+      }
+    ];
+
+    const PERF_DIMENSIONS = {
+      production: {
+        title: `1. Production Performance`,
+        summary: `Evaluates farm-level capacity, resource reliability, and cost competitiveness at the origin of the chain.`,
+        items: [
+          `Availability and quality of raw materials`,
+          `Production volume and productivity`,
+          `Availability of labour and agricultural inputs`,
+          `Seasonal production variations`,
+          `Production costs`
+        ]
+      },
+      marketing: {
+        title: `2. Marketing Performance`,
+        summary: `Examines how effectively products reach buyers, how transparent pricing is, and how many hands products pass through.`,
+        items: [
+          `Market access and market channels`,
+          `Number of intermediaries`,
+          `Price differences between production and retail stages`,
+          `Market demand and competition`,
+          `Availability of market information`
+        ]
+      },
+      operational: {
+        title: `3. Operational Performance`,
+        summary: `Measures physical flow reliability, processing bottlenecks, speed, and post-harvest integrity across handoffs.`,
+        items: [
+          `Transportation efficiency`,
+          `Storage facilities`,
+          `Processing capacity`,
+          `Inventory management`,
+          `Delivery time`,
+          `Post-harvest losses`
+        ]
+      },
+      financial: {
+        title: `4. Financial Performance`,
+        summary: `Tracks cost structure, revenue generation, financing access, and how equitably value is distributed across chain actors.`,
+        items: [
+          `Costs incurred at different stages`,
+          `Revenue generated by each actor`,
+          `Profit margins`,
+          `Access to credit and financial facilities`,
+          `Distribution of value among supply chain members`
+        ]
+      }
+    };
+
+    const INTEREST_FOCUS = {
+      movement: `Trace harvesting practices, field collection, handling containers, transport duration, storage conditions, and distribution handoffs where post-harvest losses occur.`,
+      flows: `Map advisory services, extension support, financing, and how price or quality information travels—or stalls—between buyers and producers.`,
+      wages: `Examine seasonal and permanent labour demand, wage levels, working hours, and skill shortages across farms and processing units.`,
+      buyers: `Identify destination markets, lead buyer concentration, contract terms, and buyer specification requirements.`,
+      trade: `Document export volumes, import dependencies for inputs or packaging, customs lead times, and compliance standards.`,
+      values: `Quantify output volumes alongside farm-gate, wholesale, processing, and retail sales values to locate value-addition gaps.`,
+      costs: `Break down input expenses versus net output value at each stage to see which actors face tightest margin compression.`
+    };
+
+    const ENTRY_POINTS = {
+      farmers: {
+        up: `Input Suppliers`,
+        mid: `Farmers`,
+        down: `Collectors & Buyers`,
+        desc: `When farmers are the main concern, investigate their input suppliers, on-farm production activities, village collectors, and primary buyers.`
+      },
+      processors: {
+        up: `Raw Material Suppliers`,
+        mid: `Processors`,
+        down: `Distributors & Customers`,
+        desc: `When processors are the main concern, investigate raw material suppliers, internal processing operations, distributors, and downstream customers.`
+      },
+      retailers: {
+        up: `Wholesale Suppliers`,
+        mid: `Retailers`,
+        down: `Customer Requirements`,
+        desc: `When retailers are the main concern, investigate their suppliers, purchasing arrangements, and end-customer quality or delivery requirements.`
+      }
+    };
+
+    const UPGRADE_TYPES = [
+      {
+        tag: `Selected · Type 01`,
+        title: `Product Upgrading`,
+        body: `Moving into more sophisticated, higher-quality, or differentiated product lines—such as improved cultivars, clean grading, certification, or value-added derivatives—to earn stronger unit prices.`
+      },
+      {
+        tag: `Selected · Type 02`,
+        title: `Process Upgrading`,
+        body: `Reorganizing production, harvesting, curing, storage, or logistics through better technology and workflows to boost productivity and reduce post-harvest losses.`
+      },
+      {
+        tag: `Selected · Type 03`,
+        title: `Functional Upgrading`,
+        body: `Acquiring new functions in the chain—or abandoning low-margin activities—to capture higher value, such as producers taking on sorting, packaging, or direct marketing.`
+      },
+      {
+        tag: `Selected · Type 04`,
+        title: `Market Upgrading`,
+        body: `Repositioning existing or improved products into higher-value domestic segments, institutional buyers, or specialized international export markets.`
+      },
+      {
+        tag: `Selected · Type 05`,
+        title: `Supply Upgrading`,
+        body: `Improving the quality, consistency, and timeliness of raw materials and agricultural inputs entering the chain, strengthening reliability for downstream processors and buyers.`
+      },
+      {
+        tag: `Selected · Type 06`,
+        title: `Inter-chain Upgrading`,
+        body: `Applying competencies, equipment, or market knowledge mastered in one agricultural supply chain to enter a new, higher-value sector.`
+      },
+      {
+        tag: `Selected · Type 07`,
+        title: `Intra-chain Upgrading`,
+        body: `Deepening vertical and horizontal coordination, joint problem-solving, and trust among actors within the same supply chain to improve collective performance.`
+      }
+    ];
+
+    const DEFAULT_WORKSPACE = {
+      product: ``,
+      stage1: ``,
+      swotS: ``,
+      swotW: ``,
+      swotO: ``,
+      swotT: ``,
+      entryPoint: `Farmers`,
+      stage3: ``,
+      up1Type: `Product upgrading`,
+      up1Desc: ``,
+      up2Type: `Process upgrading`,
+      up2Desc: ``,
+      up3Type: `Market upgrading`,
+      up3Desc: ``,
+      indicators: []
+    };
+
+    let currentWorkspace = Object.assign({}, DEFAULT_WORKSPACE);
+    let saveTimer = null;
+
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function selectCycleStage(num) {
+      const info = CYCLE_STAGES.find((s) => s.num === num);
+      if (!info) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById(`cycle-node-${i}`);
+        if (node) {
+          if (i === num) node.classList.add(`is-active`);
+          else node.classList.remove(`is-active`);
+        }
+      }
+
+      const tagEl = document.getElementById(`cycle-detail-tag`);
+      const headEl = document.getElementById(`cycle-heading`);
+      const descEl = document.getElementById(`cycle-detail-desc`);
+      const outEl = document.getElementById(`cycle-detail-output`);
+      const btnEl = document.getElementById(`cycle-jump-btn`);
+
+      if (tagEl) tagEl.textContent = info.tag;
+      if (headEl) headEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (outEl) outEl.textContent = info.output;
+      if (btnEl) {
+        btnEl.setAttribute(`onclick`, `jumpToSection('${info.target}')`);
+        const spanEl = btnEl.querySelector(`span`);
+        if (spanEl) spanEl.textContent = info.btnLabel;
+      }
+    }
+
+    function handleCycleKey(event, num) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectCycleStage(num);
+      }
+    }
+
+    function handleS1Key(event, idx) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectS1Question(idx);
+      }
+    }
+
+    function selectS1Question(idx) {
+      const item = S1_QUESTIONS[idx];
+      if (!item) return;
+
+      const pills = document.querySelectorAll(`#stage-1 .q-pill`);
+      pills.forEach((pill, i) => {
+        if (i === idx) pill.classList.add(`is-active`);
+        else pill.classList.remove(`is-active`);
+      });
+
+      const allNodeIds = [
+        `s1-node-inputs`,
+        `s1-node-production`,
+        `s1-node-collection`,
+        `s1-node-processing`,
+        `s1-node-distribution`,
+        `s1-node-consumers`,
+        `s1-node-institutions`
+      ];
+
+      allNodeIds.forEach((id) => {
+        const node = document.getElementById(id);
+        if (!node) return;
+        node.classList.remove(`is-highlighted`, `is-support`);
+        if (item.nodes.includes(id)) {
+          node.classList.add(item.isSupport ? `is-support` : `is-highlighted`);
+        }
+      });
+
+      const badge = document.getElementById(`s1-active-node-badge`);
+      const kicker = document.getElementById(`s1-q-kicker`);
+      const title = document.getElementById(`s1-q-title`);
+      const body = document.getElementById(`s1-q-body`);
+
+      if (badge) badge.textContent = item.badge;
+      if (kicker) kicker.textContent = item.kicker;
+      if (title) title.textContent = item.title;
+      if (body) body.textContent = item.body;
+    }
+
+    function selectPerfTab(key) {
+      const data = PERF_DIMENSIONS[key];
+      if (!data) return;
+
+      const btns = document.querySelectorAll(`#perf-tab-bar button`);
+      const keys = [`production`, `marketing`, `operational`, `financial`];
+      btns.forEach((btn, i) => {
+        if (i < keys.length) {
+          if (keys[i] === key) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+
+      const titleEl = document.getElementById(`perf-title`);
+      const sumEl = document.getElementById(`perf-summary`);
+      const listEl = document.getElementById(`perf-list`);
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (listEl) {
+        listEl.innerHTML = data.items.map((item) => `<li>${item}</li>`).join(``);
+      }
+    }
+
+    function updatePerfDiag(key, rawVal) {
+      const val = Number(rawVal);
+      const valEl = document.getElementById(`val-${key}`);
+      const barEl = document.getElementById(`bar-${key}`);
+      if (valEl) valEl.textContent = `${val} / 5`;
+      if (barEl) {
+        barEl.style.width = `${val * 20}%`;
+        barEl.classList.remove(`is-warn`, `is-alert`);
+        if (val >= 4) barEl.classList.add(`is-alert`);
+        else if (val === 3) barEl.classList.add(`is-warn`);
+      }
+
+      const p = Number((document.getElementById(`slider-prod`) || {}).value || 3);
+      const m = Number((document.getElementById(`slider-mkt`) || {}).value || 4);
+      const o = Number((document.getElementById(`slider-ops`) || {}).value || 4);
+      const f = Number((document.getElementById(`slider-fin`) || {}).value || 2);
+
+      const scores = [
+        { name: `Production`, score: p, focus: `raw material quality, input supply, and seasonal yield gaps` },
+        { name: `Marketing`, score: m, focus: `intermediary margins, market information, and buyer access` },
+        { name: `Operational`, score: o, focus: `post-harvest handling, storage, processing capacity, and transport` },
+        { name: `Financial`, score: f, focus: `actor profit margins, credit access, and value distribution` }
+      ];
+
+      const maxScore = Math.max(p, m, o, f);
+      const top = scores.filter((s) => s.score === maxScore);
+      const verdictEl = document.getElementById(`diag-verdict`);
+      if (!verdictEl) return;
+
+      if (maxScore <= 2) {
+        verdictEl.textContent = `Low constraint pressure across all four pillars—focus Stage 3 on proactive market or functional upgrading opportunities.`;
+      } else {
+        const names = top.map((t) => t.name).join(` & `);
+        const focuses = top.map((t) => t.focus).join(`; `);
+        verdictEl.textContent = `Highest pressure on ${names} (${maxScore}/5)—prioritize Stage 3 refinement around ${focuses}.`;
+      }
+    }
+
+    function filterSwot(mode) {
+      const cells = document.querySelectorAll(`.swot-cell`);
+      cells.forEach((cell) => {
+        const group = cell.getAttribute(`data-swot-group`);
+        if (mode === `all` || group === mode) cell.classList.remove(`is-dimmed`);
+        else cell.classList.add(`is-dimmed`);
+      });
+
+      const buttons = document.querySelectorAll(`[aria-label="Filter SWOT dimensions"] .tab-btn`);
+      const modes = [`all`, `internal`, `external`];
+      buttons.forEach((btn, i) => {
+        if (modes[i] === mode) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+    }
+
+    function selectGovMode(mode) {
+      const btns = document.querySelectorAll(`#gov-tab-bar .tab-btn`);
+      const modes = [`unbalanced`, `balanced`];
+      btns.forEach((btn, i) => {
+        if (modes[i] === mode) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+
+      const priceEl = document.getElementById(`gov-price`);
+      const accessEl = document.getElementById(`gov-access`);
+      const riskEl = document.getElementById(`gov-risk`);
+
+      if (mode === `unbalanced`) {
+        if (priceEl) priceEl.textContent = `Lead buyers or dominant intermediaries dictate farm-gate prices and grading terms unilaterally.`;
+        if (accessEl) accessEl.textContent = `Smallholders sell individually at the farm gate with limited price information and low bargaining leverage.`;
+        if (riskEl) riskEl.textContent = `Small producers absorb weather, spoilage, and rejection risks while receiving a narrow share of final retail value.`;
+      } else {
+        if (priceEl) priceEl.textContent = `Collective negotiation and transparent quality standards tie farm-gate rewards directly to grade and value added.`;
+        if (accessEl) accessEl.textContent = `Producer cooperatives aggregate volume, share market intelligence, and connect smallholders to reliable buyers.`;
+        if (riskEl) riskEl.textContent = `Operational risks and market commitments are coordinated across actors, improving value distribution for producers.`;
+      }
+    }
+
+    function updateInterestFocus(key) {
+      const el = document.getElementById(`interest-detail`);
+      if (el && INTEREST_FOCUS[key]) {
+        el.textContent = INTEREST_FOCUS[key];
+      }
+    }
+
+    function selectEntryPoint(key) {
+      const data = ENTRY_POINTS[key];
+      if (!data) return;
+
+      const btns = document.querySelectorAll(`#ep-tab-bar .tab-btn`);
+      const keys = [`farmers`, `processors`, `retailers`];
+      btns.forEach((btn, i) => {
+        if (keys[i] === key) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+
+      const upEl = document.getElementById(`ep-up-text`);
+      const midEl = document.getElementById(`ep-mid-text`);
+      const downEl = document.getElementById(`ep-down-text`);
+      const descEl = document.getElementById(`ep-desc`);
+
+      if (upEl) upEl.textContent = data.up;
+      if (midEl) midEl.textContent = data.mid;
+      if (downEl) downEl.textContent = data.down;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function selectUpgradeType(idx) {
+      const item = UPGRADE_TYPES[idx];
+      if (!item) return;
+
+      const cards = document.querySelectorAll(`#upgrading-grid .upgrade-card`);
+      cards.forEach((card, i) => {
+        if (i === idx) card.classList.add(`is-selected`);
+        else card.classList.remove(`is-selected`);
+      });
+
+      const tagEl = document.getElementById(`upgrade-detail-tag`);
+      const titleEl = document.getElementById(`upgrade-detail-title`);
+      const bodyEl = document.getElementById(`upgrade-detail-body`);
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (bodyEl) bodyEl.textContent = item.body;
+    }
+
+    function readWorkspaceFromDom() {
+      const getVal = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value : ``;
+      };
+      const checked = [];
+      document.querySelectorAll(`#indicator-chips input[type="checkbox"]`).forEach((cb) => {
+        if (cb.checked) checked.push(cb.value);
+      });
+
+      return {
+        product: getVal(`ws-product`),
+        stage1: getVal(`ws-stage1`),
+        swotS: getVal(`ws-swot-s`),
+        swotW: getVal(`ws-swot-w`),
+        swotO: getVal(`ws-swot-o`),
+        swotT: getVal(`ws-swot-t`),
+        entryPoint: getVal(`ws-entry`) || `Farmers`,
+        stage3: getVal(`ws-stage3`),
+        up1Type: getVal(`ws-up1-type`) || `Product upgrading`,
+        up1Desc: getVal(`ws-up1-desc`),
+        up2Type: getVal(`ws-up2-type`) || `Process upgrading`,
+        up2Desc: getVal(`ws-up2-desc`),
+        up3Type: getVal(`ws-up3-type`) || `Market upgrading`,
+        up3Desc: getVal(`ws-up3-desc`),
+        indicators: checked
+      };
+    }
+
+    function applyWorkspaceToDom(state) {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && typeof val === `string`) el.value = val;
+      };
+      setVal(`ws-product`, state.product || ``);
+      setVal(`ws-stage1`, state.stage1 || ``);
+      setVal(`ws-swot-s`, state.swotS || ``);
+      setVal(`ws-swot-w`, state.swotW || ``);
+      setVal(`ws-swot-o`, state.swotO || ``);
+      setVal(`ws-swot-t`, state.swotT || ``);
+      setVal(`ws-entry`, state.entryPoint || `Farmers`);
+      setVal(`ws-stage3`, state.stage3 || ``);
+      setVal(`ws-up1-type`, state.up1Type || `Product upgrading`);
+      setVal(`ws-up1-desc`, state.up1Desc || ``);
+      setVal(`ws-up2-type`, state.up2Type || `Process upgrading`);
+      setVal(`ws-up2-desc`, state.up2Desc || ``);
+      setVal(`ws-up3-type`, state.up3Type || `Market upgrading`);
+      setVal(`ws-up3-desc`, state.up3Desc || ``);
+
+      const savedIndicators = Array.isArray(state.indicators) ? state.indicators : [];
+      document.querySelectorAll(`#indicator-chips input[type="checkbox"]`).forEach((cb) => {
+        const isOn = savedIndicators.includes(cb.value);
+        cb.checked = isOn;
+        const parent = cb.closest(`.check-chip`);
+        if (parent) {
+          if (isOn) parent.classList.add(`is-checked`);
+          else parent.classList.remove(`is-checked`);
+        }
+      });
+
+      updateWorkspaceProgress(state);
+    }
+
+    function updateWorkspaceProgress(state) {
+      let done = 0;
+      if ((state.product || ``).trim() && (state.stage1 || ``).trim()) done++;
+      if ((state.swotS || ``).trim() || (state.swotW || ``).trim() || (state.swotO || ``).trim() || (state.swotT || ``).trim()) done++;
+      if ((state.stage3 || ``).trim()) done++;
+      if ((state.up1Desc || ``).trim() || (state.up2Desc || ``).trim() || (state.up3Desc || ``).trim()) done++;
+      if (Array.isArray(state.indicators) && state.indicators.length > 0) done++;
+
+      const countEl = document.getElementById(`plan-progress-count`);
+      if (countEl) countEl.textContent = `${done} / 5`;
+    }
+
+    function handleIndicatorToggle(checkbox) {
+      const parent = checkbox.closest(`.check-chip`);
+      if (parent) {
+        if (checkbox.checked) parent.classList.add(`is-checked`);
+        else parent.classList.remove(`is-checked`);
+      }
+      handleWorkspaceInput();
+    }
+
+    function handleWorkspaceInput() {
+      currentWorkspace = readWorkspaceFromDom();
+      updateWorkspaceProgress(currentWorkspace);
+
+      const statusEl = document.getElementById(`workspace-status`);
+      if (statusEl) statusEl.textContent = `Saving changes…`;
+
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+            await window.notebookAppApi.setAppState(currentWorkspace);
+          }
+          if (statusEl) statusEl.textContent = `Saved to your notebook session.`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Unable to save right now—your edits remain active on this page.`;
+        }
+      }, 250);
+    }
+
+    function resetTeamPlan(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        const spanEl = btn.querySelector(`span`);
+        if (spanEl) spanEl.textContent = `Click again to reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-arm`);
+            if (spanEl) spanEl.textContent = `Reset Plan`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-arm`);
+      const spanEl = btn.querySelector(`span`);
+      if (spanEl) spanEl.textContent = `Reset Plan`;
+
+      currentWorkspace = Object.assign({}, DEFAULT_WORKSPACE);
+      applyWorkspaceToDom(currentWorkspace);
+      handleWorkspaceInput();
+      const statusEl = document.getElementById(`workspace-status`);
+      if (statusEl) statusEl.textContent = `Workspace cleared. Ready for a new agricultural product plan.`;
+    }
+
+    function exportTeamPlan() {
+      const s = readWorkspaceFromDom();
+      const productName = (s.product || `Selected Agricultural Product`).trim();
+      const lines = [
+        `SUPPLY CHAIN DEVELOPMENT TEAM PLAN — SRI LANKA`,
+        `Selected Product: ${productName}`,
+        ``,
+        `1. INITIAL MAPPING (Actors, Activities & Market Channels)`,
+        s.stage1 || `(Not yet drafted)`,
+        ``,
+        `2. SUPPLY CHAIN ANALYSIS (SWOT)`,
+        `- Strength: ${s.swotS || `(Not entered)`}`,
+        `- Weakness: ${s.swotW || `(Not entered)`}`,
+        `- Opportunity: ${s.swotO || `(Not entered)`}`,
+        `- Threat: ${s.swotT || `(Not entered)`}`,
+        ``,
+        `3. REFINING THE MAP & SURVEY PLAN`,
+        `Entry Point: ${s.entryPoint}`,
+        s.stage3 || `(Not yet drafted)`,
+        ``,
+        `4. THREE PRACTICAL UPGRADING STRATEGIES`,
+        `1) [${s.up1Type}] ${s.up1Desc || `(Not entered)`}`,
+        `2) [${s.up2Type}] ${s.up2Desc || `(Not entered)`}`,
+        `3) [${s.up3Type}] ${s.up3Desc || `(Not entered)`}`,
+        ``,
+        `5. MONITORING PERFORMANCE INDICATORS`,
+        s.indicators.length > 0 ? s.indicators.map((ind) => `- ${ind}`).join(`\n`) : `(No indicators selected)`
+      ];
+
+      const content = lines.join(`\n`);
+      const safeName = productName.toLowerCase().replace(/[^a-z0-9]+/g, `-`).replace(/^-|-$/g, ``) || `supply-chain-plan`;
+      const statusEl = document.getElementById(`workspace-status`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `${safeName}-development-plan.txt`
+        });
+        if (statusEl) statusEl.textContent = `Downloaded ${safeName}-development-plan.txt.`;
+      } else {
+        if (statusEl) statusEl.textContent = `Export is available when opened inside Gemini Notebook.`;
+      }
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      selectPerfTab(`production`);
+      updatePerfDiag(`prod`, 3);
+      initScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            currentWorkspace = Object.assign({}, DEFAULT_WORKSPACE, saved);
+            applyWorkspaceToDom(currentWorkspace);
+            const statusEl = document.getElementById(`workspace-status`);
+            if (statusEl) statusEl.textContent = `Restored your saved team plan.`;
+          }
+        }
+      } catch (err) {
+        /* Safe fallback to clean workspace */
+      } finally {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
